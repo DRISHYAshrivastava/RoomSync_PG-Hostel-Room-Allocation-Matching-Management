@@ -1,0 +1,99 @@
+'use client';
+
+import React from 'react';
+import { useApp } from '@/context/AppContext';
+import { calculateRoommateMatch } from '@/lib/matchingEngine';
+import { residentToRoommate } from '@/data/demoData';
+import { formatINR } from '@/lib/utils';
+import ResidentNav from '@/components/ops/ResidentNav';
+import NotResident from '@/components/ops/NotResident';
+import StatusBadge from '@/components/ops/StatusBadge';
+import { BedDouble, Users, Wallet, FileCheck2, Upload } from 'lucide-react';
+
+export default function ResidentHome() {
+  const { residents, properties, tenantProfile, currentAccount, updateResident, addToast } = useApp();
+  const me = residents.find((r) => r.tenantId === currentAccount?.id);
+  const prop = properties.find((p) => p.id === me?.propertyId);
+
+  if (!me || !prop) return (<div><ResidentNav /><NotResident /></div>);
+
+  const roommates = residents.filter((r) => r.roomId === me.roomId && r.id !== me.id);
+  const balance = me.rent - me.paid;
+  const status = balance <= 0 ? 'paid' : me.paid > 0 ? 'partial' : 'due';
+  const docs: [string, keyof typeof me.docs][] = [['Rental agreement', 'agreement'], ['ID proof', 'idProof'], ['Security deposit receipt', 'deposit'], ['Emergency contact', 'emergency']];
+
+  return (
+    <div className="space-y-5 pb-16">
+      <ResidentNav />
+      <div>
+        <h1 className="text-2xl font-black text-slate-900">Welcome home, {tenantProfile.name}</h1>
+        <p className="text-sm text-slate-500">{prop.name} · {prop.locality}, {prop.city}</p>
+      </div>
+
+      <div className="grid md:grid-cols-3 gap-4">
+        <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-1">
+          <BedDouble className="w-5 h-5 text-indigo-600" />
+          <p className="text-xs text-slate-500 font-semibold uppercase">My room</p>
+          <p className="text-xl font-black text-slate-900">Room {me.roomNo} / Bed {me.bed}</p>
+          <p className="text-xs text-slate-500">Quiet hours: {prop.quietHours}</p>
+        </div>
+        <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-1">
+          <Wallet className="w-5 h-5 text-teal-600" />
+          <p className="text-xs text-slate-500 font-semibold uppercase">Rent this month <StatusBadge value={status} /></p>
+          <p className="text-xl font-black text-slate-900">{formatINR(me.rent)}</p>
+          <p className="text-xs text-slate-500">Paid {formatINR(me.paid)} · Balance <b className="text-rose-600">{formatINR(Math.max(balance, 0))}</b></p>
+        </div>
+        <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-1">
+          <FileCheck2 className="w-5 h-5 text-amber-600" />
+          <p className="text-xs text-slate-500 font-semibold uppercase">Documents</p>
+          <p className="text-xl font-black text-slate-900">{Object.values(me.docs).filter(Boolean).length} of 4 complete</p>
+        </div>
+      </div>
+
+      <div className="grid lg:grid-cols-2 gap-4">
+        <section className="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
+          <h2 className="font-extrabold text-slate-900 flex items-center gap-2"><Wallet className="w-4 h-4" /> Rent & payments</h2>
+          {me.proof === 'verified' && balance <= 0 && <p className="text-xs bg-emerald-50 text-emerald-800 rounded-lg p-3">Receipt issued. Rent for this month is fully paid. Thank you!</p>}
+          {me.proof === 'uploaded' && <p className="text-xs bg-amber-50 text-amber-800 rounded-lg p-3">Payment proof uploaded. Waiting for your manager to verify and issue a receipt.</p>}
+          {balance > 0 && me.proof !== 'uploaded' && (
+            <button onClick={() => { updateResident(me.id, { proof: 'uploaded' }); addToast('Payment proof uploaded', `Screenshot of ${formatINR(balance)} sent to your manager.`, 'success'); }}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">
+              <Upload className="w-3.5 h-3.5" /> Upload payment proof ({formatINR(balance)})
+            </button>
+          )}
+          <p className="text-xs text-slate-400">Demo: proof is simulated; the manager verifies it from their Rent Status page.</p>
+        </section>
+
+        <section className="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
+          <h2 className="font-extrabold text-slate-900 flex items-center gap-2"><FileCheck2 className="w-4 h-4" /> My documents</h2>
+          {docs.map(([label, key]) => (
+            <div key={key} className="flex items-center justify-between text-sm">
+              <span className="text-slate-700">{label}</span>
+              {me.docs[key] ? <span className="text-xs font-bold text-emerald-600">Received</span> : (
+                <button onClick={() => { updateResident(me.id, { docs: { ...me.docs, [key]: true } }); addToast('Document uploaded', `${label} sent to the manager.`, 'success'); }}
+                  className="text-xs font-bold text-indigo-600 border border-indigo-200 rounded-lg px-2 py-1">Upload</button>
+              )}
+            </div>
+          ))}
+        </section>
+      </div>
+
+      <section className="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
+        <h2 className="font-extrabold text-slate-900 flex items-center gap-2"><Users className="w-4 h-4" /> My roommate{roommates.length === 1 ? '' : 's'}</h2>
+        {roommates.length === 0 && <p className="text-sm text-slate-500">You have the room to yourself right now.</p>}
+        {roommates.map((r) => {
+          const s = calculateRoommateMatch(residentToRoommate(r), tenantProfile);
+          return (
+            <div key={r.id} className="border border-slate-200 rounded-xl p-3 text-sm">
+              <div className="flex items-center justify-between">
+                <b>{r.name}</b>
+                <span className="text-xs font-extrabold text-emerald-700 bg-emerald-50 px-2 py-1 rounded-full">{Math.round(s.totalScore)}% compatible</span>
+              </div>
+              <p className="text-xs text-slate-500 mt-1">{s.pros.slice(0, 2).join(' · ')}{s.concerns.length ? ` — differs: ${s.concerns[0]}` : ''}</p>
+            </div>
+          );
+        })}
+      </section>
+    </div>
+  );
+}
