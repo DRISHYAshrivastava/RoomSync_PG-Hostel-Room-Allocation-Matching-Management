@@ -16,7 +16,7 @@ export default function RoleGuard({ allow, children }: { allow: UserRole; childr
 
   if (!isHydrated || !ok) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-950 text-slate-400 text-sm">
+      <div className="min-h-screen flex items-center justify-center bg-white text-slate-500 text-sm">
         Checking your session…
       </div>
     );

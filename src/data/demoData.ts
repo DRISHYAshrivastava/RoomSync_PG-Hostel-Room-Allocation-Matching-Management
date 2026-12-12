@@ -13,17 +13,17 @@ export const SAMPLE_PHOTOS = [
 export const DEMO_PASSWORD = '123';
 
 export const INITIAL_ACCOUNTS: Account[] = [
-  { id: 'tenant-demo', email: 'tenant@demo.com', password: '123', name: 'Demo Tenant', role: 'tenant', phone: '+91 98765 43210', status: 'active' },
-  { id: 'owner-rajesh', email: 'owner@demo.com', password: '123', name: 'Demo Owner', role: 'owner', phone: '+91 98140 11223', status: 'active' },
-  { id: 'mgr-1', email: 'manager@demo.com', password: '123', name: 'Demo Manager', role: 'manager', phone: '+91 98XXX 21XXX', ownerId: 'owner-rajesh', propertyIds: ['prop-1'], status: 'active' },
-  { id: 'mgr-2', email: 'manager2@demo.com', password: '123', name: 'Demo Manager 2', role: 'manager', phone: '+91 98XXX 31XXX', ownerId: 'owner-rajesh', propertyIds: ['prop-2'], status: 'active' },
-  { id: 'admin-1', email: 'admin@demo.com', password: '123', name: 'Demo Admin', role: 'admin', phone: '+91 98XXX 00000', status: 'active' },
-  { id: 'owner-manpreet', email: 'owner2@demo.com', password: '123', name: 'Manpreet Singh', role: 'owner', phone: '+91 98XXX 41XXX', status: 'active' },
-  { id: 'owner-sunita', email: 'owner3@demo.com', password: '123', name: 'Sunita Mehra', role: 'owner', phone: '+91 98XXX 52XXX', status: 'active' },
-  { id: 'owner-harpreet', email: 'owner4@demo.com', password: '123', name: 'Harpreet Singh', role: 'owner', phone: '+91 98XXX 63XXX', status: 'active' },
-  { id: 'owner-gurpreet', email: 'owner5@demo.com', password: '123', name: 'Gurpreet Singh', role: 'owner', phone: '+91 98XXX 74XXX', status: 'active' },
-  { id: 'owner-balwinder', email: 'owner6@demo.com', password: '123', name: 'Balwinder Dhillon', role: 'owner', phone: '+91 98XXX 85XXX', status: 'active' },
-  { id: 'mgr-3', email: 'manager3@demo.com', password: '123', name: 'Demo Manager 3', role: 'manager', phone: '+91 98XXX 96XXX', ownerId: 'owner-manpreet', propertyIds: ['prop-3'], status: 'active' },
+  { id: 'tenant-demo', email: 'tenant@roomsync.com', password: '123', name: 'Demo Tenant', role: 'tenant', phone: '+91 98765 43210', status: 'active' },
+  { id: 'owner-rajesh', email: 'owner@roomsync.com', password: '123', name: 'Demo Owner', role: 'owner', phone: '+91 98140 11223', status: 'active' },
+  { id: 'mgr-1', email: 'manager@roomsync.com', password: '123', name: 'Demo Manager', role: 'manager', phone: '+91 98XXX 21XXX', ownerId: 'owner-rajesh', propertyIds: ['prop-1'], status: 'active' },
+  { id: 'mgr-2', email: 'manager2@roomsync.com', password: '123', name: 'Demo Manager 2', role: 'manager', phone: '+91 98XXX 31XXX', ownerId: 'owner-rajesh', propertyIds: ['prop-2'], status: 'active' },
+  { id: 'admin-1', email: 'admin@roomsync.com', password: '123', name: 'Demo Admin', role: 'admin', phone: '+91 98XXX 00000', status: 'active' },
+  { id: 'owner-manpreet', email: 'owner2@roomsync.com', password: '123', name: 'Manpreet Singh', role: 'owner', phone: '+91 98XXX 41XXX', status: 'active' },
+  { id: 'owner-sunita', email: 'owner3@roomsync.com', password: '123', name: 'Sunita Mehra', role: 'owner', phone: '+91 98XXX 52XXX', status: 'active' },
+  { id: 'owner-harpreet', email: 'owner4@roomsync.com', password: '123', name: 'Harpreet Singh', role: 'owner', phone: '+91 98XXX 63XXX', status: 'active' },
+  { id: 'owner-gurpreet', email: 'owner5@roomsync.com', password: '123', name: 'Gurpreet Singh', role: 'owner', phone: '+91 98XXX 74XXX', status: 'active' },
+  { id: 'owner-balwinder', email: 'owner6@roomsync.com', password: '123', name: 'Balwinder Dhillon', role: 'owner', phone: '+91 98XXX 85XXX', status: 'active' },
+  { id: 'mgr-3', email: 'manager3@roomsync.com', password: '123', name: 'Demo Manager 3', role: 'manager', phone: '+91 98XXX 96XXX', ownerId: 'owner-manpreet', propertyIds: ['prop-3'], status: 'active' },
 ];
 
 const BOYS = ['Aarav Khanna', 'Vihaan Arora', 'Ishaan Kapoor', 'Arjun Reddy', 'Rohit Yadav', 'Dev Malik', 'Kabir Anand', 'Yash Chopra', 'Nikhil Bedi', 'Samar Gill'];

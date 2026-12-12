@@ -3,10 +3,10 @@ import Link from 'next/link';
 
 export default function NotResident() {
   return (
-    <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center space-y-3">
+    <div className="bg-white border border-violet-200 rounded-2xl p-8 text-center space-y-3">
       <h2 className="font-black text-lg text-slate-900">You are not living in a PG yet</h2>
-      <p className="text-sm text-slate-500">Resident tools unlock once a manager allocates you a bed. Explore rooms to find one.</p>
-      <Link href="/tenant/rooms" className="inline-block px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Explore rooms</Link>
+      <p className="text-sm text-slate-600">Resident tools unlock once a manager allocates you a bed. Explore rooms to find one.</p>
+      <Link href="/tenant/rooms" className="inline-block px-4 py-2 rounded-xl bg-gradient-to-r from-sky-600 to-violet-600 text-white text-xs font-bold">Explore rooms</Link>
     </div>
   );
 }

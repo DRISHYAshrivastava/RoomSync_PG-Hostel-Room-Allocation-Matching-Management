@@ -1,385 +1,261 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
-import { useRouter } from 'next/navigation';
 import Navbar from '@/components/common/Navbar';
 import Footer from '@/components/common/Footer';
-import PropertyCard from '@/components/tenant/PropertyCard';
 import { useApp } from '@/context/AppContext';
 import { formatINR } from '@/lib/utils';
-import {
-  Sparkles,
-  Search,
-  Building,
-  Users,
-  ShieldCheck,
-  CheckCircle2,
-  ArrowRight,
-  TrendingUp,
-  MapPin,
-  Calendar,
-  DollarSign,
-  Heart,
-  Scale,
-  Award,
-} from 'lucide-react';
+import { Bell, CalendarCheck, FileText, Heart, MapPin, Search, Wrench, BedDouble, Users, ClipboardList, Star, Scale } from 'lucide-react';
+
+const card = 'rounded-2xl border border-violet-200 bg-white p-3 shadow-lg shadow-violet-300/50 text-slate-900';
+const primary = 'rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-6 py-3 text-sm font-bold text-white hover:-translate-y-0.5';
+const secondary = 'rounded-xl border border-violet-300 bg-white px-6 py-3 text-sm font-bold text-slate-800 hover:-translate-y-0.5';
+
+/* Starts child animations once the block scrolls into view. */
+function Reveal({ className = '', children }: { className?: string; children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.classList.add('rs-wait');
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { el.classList.replace('rs-wait', 'rs-on'); io.disconnect(); }
+    }, { threshold: 0.2 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return <div ref={ref} className={className}>{children}</div>;
+}
+
+const Item = ({ i, className = '', children }: { i: number; className?: string; children: React.ReactNode }) => (
+  <div className={`rs-item ${className}`} style={{ animationDelay: `${i * 0.35}s` }}>{children}</div>
+);
+
+const Person = ({ name, note }: { name: string; note: string }) => (
+  <div className={`${card} flex items-center gap-2`}>
+    <span className="grid h-9 w-9 place-items-center rounded-full bg-violet-600 text-sm font-bold text-white">{name[0]}</span>
+    <span className="text-xs"><b className="block">{name}</b>{note}</span>
+  </div>
+);
+
+function Match() {
+  return (
+    <div className="space-y-2">
+      <Item i={0}><Person name="Aarav" note="Sleeps 11 pm, vegetarian" /></Item>
+      <Item i={2} className="flex items-center gap-2 text-xs font-bold text-violet-600">
+        <span className="rs-line h-0.5 flex-1 bg-violet-500" />92% compatible<span className="rs-line h-0.5 flex-1 bg-violet-500" />
+      </Item>
+      <Item i={1}><Person name="Kabir" note="Sleeps 11:30 pm, vegetarian" /></Item>
+      <Item i={3} className="text-xs text-slate-600">Sleep, food and cleanliness align. Social habits differ slightly.</Item>
+    </div>
+  );
+}
+
+function Chat() {
+  return (
+    <div className="space-y-2 text-xs">
+      <Item i={0} className="ml-auto w-fit rounded-2xl bg-blue-600 px-3 py-2 text-white">Is a bed free from January?</Item>
+      <Item i={1} className="w-fit rounded-2xl bg-violet-100 px-3 py-2 text-slate-700">Yes. Would you like to visit?</Item>
+      <Item i={2} className="ml-auto w-fit rounded-2xl bg-blue-600 px-3 py-2 text-white">Saturday works.</Item>
+      <Item i={3} className={`${card} flex items-center gap-2 font-bold`}><CalendarCheck className="h-4 w-4 text-emerald-700" />Visit confirmed: Sat, 11:00 am</Item>
+    </div>
+  );
+}
+
+function Stay() {
+  return (
+    <div className="space-y-2 text-xs">
+      <Item i={0} className={card}><b className="block">Your PG: Room 204, Bed B</b>Roommate: Kabir. Staying since August.</Item>
+      <Item i={1} className={`${card} flex items-center gap-2`}><FileText className="h-4 w-4 text-blue-600" />Rent agreement and ID proof</Item>
+      <Item i={2} className={`${card} flex items-center gap-2`}><Wrench className="h-4 w-4 text-violet-600" />Fan repair: in progress</Item>
+    </div>
+  );
+}
+
+/* [action, what happens, sample screen rows] */
+const GUIDES = {
+  Resident: [
+    ['See your stay', 'Your PG, room, bed and roommate on one screen.', ['Room 204, Bed B', 'Roommate: Kabir']],
+    ['Raise a complaint', 'Describe the problem and send it to management.', ['Category: Electrical', 'Fan not working']],
+    ['Track and review', 'Follow the repair, then rate your stay.', ['Fan repair: in progress', 'Your rating: 4 of 5']],
+  ],
+  Manager: [
+    ['Check the property', 'Open your assigned PG and see what needs attention.', ['2 open complaints', '3 vacant beds']],
+    ['Allocate beds', 'Place a resident in a vacant bed.', ['Room 102, Bed A: vacant', 'Suggested: 92% roommate fit']],
+    ['Resolve complaints', 'Update each complaint as work moves ahead.', ['Fan repair: assigned', 'Water leak: new']],
+  ],
+  Owner: [
+    ['Add your PG', 'List rooms, rent, facilities and photos.', ['Rent: ₹8,500 per month', 'Wi-Fi, meals, laundry']],
+    ['Handle enquiries', 'Review requests from people who want to stay.', ['New enquiry: Aarav', 'Visit: Saturday, 11 am']],
+    ['Manage your team', 'Add managers and give them a property.', ['Manager: Green Nest PG', 'Status: active']],
+    ['Watch occupancy', 'See residents, vacant beds and complaints.', ['3 beds free', '2 complaints open']],
+  ],
+} as const;
+type Role = 'Tenant' | keyof typeof GUIDES;
 
 export default function LandingPage() {
-  const router = useRouter();
-  const { properties, tenantProfile } = useApp();
+  const { properties } = useApp();
+  const [role, setRole] = useState<Role>('Tenant');
+  const [step, setStep] = useState(0);
+  const facilities = [
+    [Search, 'PG search', 'Filter stays by budget, sharing type and facilities.'],
+    [Scale, 'Compare PGs', 'Put up to three properties side by side.'],
+    [Users, 'Roommate matching', 'Compatibility scores with clear reasons.'],
+    [CalendarCheck, 'Enquiries and visits', 'Send requests and follow their status.'],
+    [BedDouble, 'Rooms and beds', 'See what is vacant and allocate beds.'],
+    [ClipboardList, 'Resident records', 'Keep stay details together.'],
+    [Wrench, 'Complaints', 'Raise, assign and track maintenance.'],
+    [Star, 'Reviews', 'Residents rate the places they live in.'],
+  ] as const;
 
-  // Search Bar State
-  const [searchCity, setSearchCity] = useState('Chandigarh');
-  const [searchCollege, setSearchCollege] = useState('Panjab University (PU)');
-  const [searchBudget, setSearchBudget] = useState('10000');
-  const [searchSharing, setSearchSharing] = useState('double');
+  const listings = (
+    <div className="space-y-2">
+      <Item i={0} className={`${card} flex items-center gap-2 text-xs`}><Search className="h-4 w-4" />PGs in Chandigarh, under ₹12,000</Item>
+      {properties.slice(0, 2).map((p, i) => (
+        <Item key={p.id} i={i + 1} className={`${card} flex gap-3 text-xs`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={p.images[0]} alt="" className="h-14 w-14 rounded-lg object-cover" />
+          <span className="min-w-0 flex-1"><b className="block truncate">{p.name}</b>{p.locality}<span className="block">{formatINR(p.monthlyRent)}/mo, {p.availableBeds} beds free</span></span>
+          <Heart className="h-4 w-4 text-violet-600" />
+        </Item>
+      ))}
+    </div>
+  );
 
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    router.push('/tenant/rooms');
-  };
-
-  const featuredRooms = properties.slice(0, 3);
+  const features = [
+    { title: 'Discover your accommodation', text: 'Compare rent, facilities, reviews and free beds, then save your favourites.', view: listings, span: 'lg:col-span-3' },
+    { title: 'Find a compatible roommate', text: 'See sleep, food and lifestyle fit, with the reasons behind each score.', view: <Match />, span: 'lg:col-span-2' },
+    { title: 'Connect with PG owners', text: 'Ask questions, get replies and schedule visits with owners and managers.', view: <Chat />, span: 'lg:col-span-2' },
+    { title: 'Manage your stay', text: 'Room details, documents, complaints and stay history in one place.', view: <Stay />, span: 'lg:col-span-3' },
+  ];
+  const steps = [
+    ['Explore PGs', 'Search by location and filter by rent and availability.', listings],
+    ['Find your match', 'Compare routines and preferences before you share a room.', <Match key="m" />],
+    ['Connect and visit', 'Send an enquiry and fix a visit date.', <Chat key="c" />],
+    ['Move in and manage', 'Keep your stay organised from day one.', <Stay key="s" />],
+  ] as const;
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex flex-col text-slate-900">
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-transparent text-slate-900">
       <Navbar />
-
-      <main className="flex-1 space-y-20 sm:space-y-28 pb-20">
-        {/* HERO SECTION */}
-        <section className="relative pt-12 sm:pt-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
-          <div className="text-center max-w-3xl mx-auto space-y-5">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-bold tracking-wide">
-              <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
-              <span>Intelligent PG & Roommate Matching Platform</span>
-            </div>
-
-            <h1 className="text-4xl sm:text-6xl font-black text-slate-900 tracking-tight leading-[1.1]">
-              Finding a PG Shouldn&apos;t Take <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-teal-600 to-indigo-800">Months.</span>
-            </h1>
-
-            <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-              Discover affordable rooms and compatible roommates through intelligent matching based on your budget, campus location, and daily lifestyle routine.
-            </p>
-
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-              <Link
-                href="/onboarding"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-xl shadow-indigo-600/25 transition-all hover:-translate-y-0.5 active:scale-95"
-              >
-                <Sparkles className="w-4 h-4 text-indigo-200" />
-                <span>Find My Room (Match Quiz)</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/login"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm border border-slate-200 shadow-sm transition-all hover:-translate-y-0.5"
-              >
-                <Building className="w-4 h-4 text-slate-500" />
-                <span>List Your PG</span>
-              </Link>
+      <main className="flex-1 space-y-20 sm:space-y-28">
+        <section className="mx-auto grid w-full max-w-7xl items-center gap-12 px-4 pt-12 sm:px-8 lg:grid-cols-2 lg:pt-20">
+          <div className="space-y-6">
+            <h1 className="text-5xl font-black leading-[1.05] tracking-tight sm:text-6xl">Find Your Space.<br />Find Your People.</h1>
+            <p className="max-w-lg text-lg text-slate-600">Discover the right PG, connect with compatible roommates and make your accommodation journey simpler with RoomSync.</p>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/tenant/rooms" className={primary}>Explore Accommodations</Link>
+              <Link href="/onboarding" className={secondary}>Get Started</Link>
             </div>
           </div>
-
-          {/* Interactive Search Widget Bar */}
-          <div className="mt-12 sm:mt-16 bg-white rounded-3xl border border-slate-200 shadow-2xl p-4 sm:p-6 max-w-5xl mx-auto">
-            <form onSubmit={handleSearch} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 text-xs">
-              <div>
-                <label className="block text-slate-500 font-bold uppercase tracking-wider text-[10px] mb-1.5 flex items-center gap-1">
-                  <MapPin className="w-3 h-3 text-indigo-600" />
-                  City
-                </label>
-                <select
-                  value={searchCity}
-                  onChange={(e) => setSearchCity(e.target.value)}
-                  className="w-full p-2.5 rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-                >
-                  <option value="Chandigarh">Chandigarh</option>
-                  <option value="Mohali">Mohali</option>
-                  <option value="Kharar">Kharar</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-slate-500 font-bold uppercase tracking-wider text-[10px] mb-1.5 flex items-center gap-1">
-                  <Building className="w-3 h-3 text-indigo-600" />
-                  College / Workplace
-                </label>
-                <select
-                  value={searchCollege}
-                  onChange={(e) => setSearchCollege(e.target.value)}
-                  className="w-full p-2.5 rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-                >
-                  <option value="Panjab University (PU)">Panjab University (PU)</option>
-                  <option value="PEC Sector 12">PEC Sector 12</option>
-                  <option value="Chandigarh University (CU)">Chandigarh University (CU)</option>
-                  <option value="Rajiv Gandhi IT Park">Rajiv Gandhi IT Park</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-slate-500 font-bold uppercase tracking-wider text-[10px] mb-1.5 flex items-center gap-1">
-                  <DollarSign className="w-3 h-3 text-indigo-600" />
-                  Max Monthly Budget
-                </label>
-                <select
-                  value={searchBudget}
-                  onChange={(e) => setSearchBudget(e.target.value)}
-                  className="w-full p-2.5 rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-                >
-                  <option value="7000">Up to ₹7,000 / mo</option>
-                  <option value="10000">Up to ₹10,000 / mo</option>
-                  <option value="15000">Up to ₹15,000 / mo</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-slate-500 font-bold uppercase tracking-wider text-[10px] mb-1.5 flex items-center gap-1">
-                  <Users className="w-3 h-3 text-indigo-600" />
-                  Sharing Type
-                </label>
-                <select
-                  value={searchSharing}
-                  onChange={(e) => setSearchSharing(e.target.value)}
-                  className="w-full p-2.5 rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-                >
-                  <option value="double">Double Sharing</option>
-                  <option value="single">Single Room</option>
-                  <option value="triple">Triple Sharing</option>
-                  <option value="any">Any Available</option>
-                </select>
-              </div>
-
-              <div className="flex items-end">
-                <button
-                  type="submit"
-                  className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs shadow-md shadow-indigo-600/25 active:scale-95 transition-all flex items-center justify-center gap-2"
-                >
-                  <Search className="w-3.5 h-3.5" />
-                  <span>Find Accommodation</span>
-                </button>
-              </div>
-            </form>
+          <div className="rs-on grid items-center gap-4 rounded-3xl bg-gradient-to-br from-blue-500/15 to-violet-500/20 p-4 sm:grid-cols-2 sm:p-6" aria-label="Preview of RoomSync screens">
+            <div className="rs-float space-y-2">{listings}<div className="flex items-center gap-1 text-xs font-bold"><MapPin className="h-4 w-4 text-blue-600" />Near Panjab University</div></div>
+            <div className="rs-float space-y-3" style={{ animationDelay: '-3s' }}><Match /><div className={`${card} flex items-center gap-2 text-xs`}><Bell className="h-4 w-4 text-violet-600" />Owner replied to your enquiry</div></div>
           </div>
         </section>
 
-        {/* TRUST SECTION: 3 CORE DIFFERENTIATORS */}
-        <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-12 space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-indigo-600">
-              Why Traditional Portals Fail
-            </span>
-            <h2 className="text-3xl font-black text-slate-900 tracking-tight">
-              Intelligent Matching Instead of Infinite Scrolling
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-500">
-              Generic property websites show hundreds of disconnected listings. RoomSync calculates transparent fit across 12 human and financial criteria.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-            <div className="bg-white p-7 rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl transition-all space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
-                <Sparkles className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-extrabold text-slate-900">
-                1. Smart Compatibility Matching
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Rule-based explainable algorithm weights rent budget (30%), campus proximity (25%), sharing config (15%), amenities (15%), and quiet study routines (10%).
-              </p>
-            </div>
-
-            <div className="bg-white p-7 rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl transition-all space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center">
-                <Users className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-extrabold text-slate-900">
-                2. 7-Factor Roommate Harmony
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Avoid roommate friction before moving in. Evaluate sleep schedule synchrony, cleanliness standards, dietary choices, and noise tolerance.
-              </p>
-            </div>
-
-            <div className="bg-white p-7 rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl transition-all space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                <ShieldCheck className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-extrabold text-slate-900">
-                3. Zero Brokerage Direct Connection
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Directly communicate with verified PG owners. Schedule in-person property walkthroughs without broker commissions or misleading deposits.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* HOW IT WORKS SECTION */}
-        <section id="how-it-works" className="bg-slate-900 text-white py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-7xl mx-auto space-y-14">
-            <div className="text-center max-w-2xl mx-auto space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-teal-400">How RoomSync works</span>
-              <h2 className="text-3xl sm:text-4xl font-black tracking-tight">From search to settled in 4 steps</h2>
-              <p className="text-xs sm:text-sm text-slate-400">Every step below is a real screen in this prototype. Log in with a demo account to try it.</p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {[
-                { step: '01', title: 'Set preferences', desc: 'Pick your institution, monthly budget, sharing type and must-have facilities. Answer a short lifestyle quiz: sleep, food, cleanliness, noise and visitors.' },
-                { step: '02', title: 'Get ranked matches', desc: 'Rooms are scored out of 100: budget 30, distance 25, sharing 15, facilities 15, lifestyle 10, availability 5. Open any score to see exactly why. Compare up to 3 PGs side by side.' },
-                { step: '03', title: 'Check your roommate', desc: 'A compatibility score for sleep schedule, cleanliness, food, noise, social habits, budget and smoking is shown before you share a room.' },
-                { step: '04', title: 'Enquire, visit, move in', desc: 'Send an enquiry. The manager books a visit, verifies your documents and allocates a bed next to the most compatible roommate.' },
-              ].map((s) => (
-                <div key={s.step} className="bg-slate-800/80 p-6 rounded-3xl border border-slate-700/60 space-y-3 hover:border-teal-500 transition-colors">
-                  <span className="text-3xl font-black text-teal-400/80 block">{s.step}</span>
-                  <h3 className="text-base font-extrabold">{s.title}</h3>
-                  <p className="text-xs text-slate-400 leading-relaxed">{s.desc}</p>
-                </div>
-              ))}
-            </div>
-
-            <div>
-              <h3 className="text-center text-lg font-extrabold mb-6">Who does what</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-                {[
-                  { who: 'Tenant / Resident', pts: ['Search, save and compare PGs', 'AI room and roommate matching', 'Resident mode: pay rent proof, upload documents', 'File complaints with photos and confirm the fix', 'Review your PG (residents only)'] },
-                  { who: 'PG Owner', pts: ['Switch between multiple properties', 'Add a property with photos and documents', 'Add, assign and remove PG managers', 'Monitor, reassign or escalate complaints', 'Vacancy and roommate allocation insights'] },
-                  { who: 'PG Manager', pts: ['See rooms filled and vacant, update beds', 'Resident records, documents and rent status', 'Verify payment proof, send receipts', 'Assign staff and close complaints', 'AI roommate allocation for vacant beds'] },
-                  { who: 'Admin', pts: ['Verify or remove property listings', 'Suspend or remove owners and managers', 'Monitor complaints across the platform', 'No access to tenant personal data (privacy)'] },
-                ].map((r) => (
-                  <div key={r.who} className="bg-slate-800/60 border border-slate-700/60 rounded-2xl p-5 space-y-3">
-                    <h4 className="font-extrabold text-teal-300">{r.who}</h4>
-                    <ul className="space-y-1.5 text-xs text-slate-300 list-disc pl-4">{r.pts.map((x) => <li key={x}>{x}</li>)}</ul>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="text-center pt-2">
-              <Link href="/login" className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs shadow-lg shadow-teal-500/25 transition-all">
-                <span>Log in with a demo account</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* FEATURED ACCOMMODATION CARDS SHOWCASE */}
-        <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-indigo-600">
-                Live Demonstration Listings
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mt-1">
-                Verified Student Accommodations
-              </h2>
-              <p className="text-xs text-slate-500">
-                Pre-calibrated for Panjab University (PU) and PEC Chandigarh students
-              </p>
-            </div>
-            <Link
-              href="/tenant/rooms"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-800 self-start sm:self-auto"
-            >
-              <span>Explore All {properties.length} Properties</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featuredRooms.map((property) => (
-              <PropertyCard
-                key={property.id}
-                property={property}
-                tenant={tenantProfile}
-              />
+        <section className="mx-auto w-full max-w-7xl px-4 sm:px-8">
+          <h2 className="text-3xl font-black sm:text-4xl">Everything You Need for a Better Stay</h2>
+          <p className="mt-2 max-w-xl text-slate-600">RoomSync takes you from searching for a PG to settling in and living there.</p>
+          <div className="mt-8 grid gap-5 lg:grid-cols-5">
+            {features.map((f) => (
+              <Reveal key={f.title} className={`${f.span} grid content-between gap-5 rounded-3xl border border-violet-200 bg-white p-6 hover:-translate-y-1 hover:shadow-xl`}>
+                <div><h3 className="text-xl font-extrabold">{f.title}</h3><p className="mt-1 text-sm text-slate-600">{f.text}</p></div>
+                <div className="min-w-0 rounded-2xl bg-gradient-to-br from-blue-500/10 to-violet-500/10 p-4">{f.view}</div>
+              </Reveal>
             ))}
           </div>
         </section>
 
-        {/* FOR PG OWNERS VALUE PROP */}
-        <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-          <div className="bg-gradient-to-br from-indigo-950 via-slate-900 to-navy-950 rounded-3xl p-8 sm:p-12 text-white border border-indigo-900/50 shadow-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-            <div className="max-w-xl space-y-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-teal-400">
-                For PG Owners & Commercial Hosts
-              </span>
-              <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight">
-                Smarter Tenant Matching. Better Occupancy.
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Eliminate high vacancy rates between college semesters. RoomSync matches your vacant beds with verified university students whose budgets and house rule tolerances fit your property.
-              </p>
-              <div className="grid grid-cols-2 gap-3 pt-2 text-xs">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-teal-400 flex-shrink-0" />
-                  <span>Real-time bed vacancy toggle</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-teal-400 flex-shrink-0" />
-                  <span>Recharts occupancy analytics</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-teal-400 flex-shrink-0" />
-                  <span>Direct visit scheduling</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-teal-400 flex-shrink-0" />
-                  <span>Fewer roommate conflicts</span>
-                </div>
+        <section id="how-it-works" className="scroll-mt-20 bg-white px-4 py-16 text-slate-900 sm:px-8">
+          <div className="mx-auto max-w-5xl space-y-14">
+            <div className="space-y-5">
+              <h2 className="text-3xl font-black sm:text-4xl">How It Works</h2>
+              <div className="flex flex-wrap gap-2" role="group" aria-label="Choose your role">
+                {(['Tenant', 'Resident', 'Manager', 'Owner'] as const).map((r) => (
+                  <button key={r} aria-pressed={role === r} onClick={() => { setRole(r); setStep(0); }} className={`rounded-full px-5 py-2 text-sm font-bold ${role === r ? 'bg-gradient-to-r from-blue-600 to-violet-600' : 'border border-violet-200 hover:bg-white/80'}`}>{r}</button>
+                ))}
               </div>
             </div>
+            {role === 'Tenant' ? (
+              <div className="space-y-14">
+            {steps.map(([title, text, view], i) => (
+              <Reveal key={title} className="grid items-center gap-6 md:grid-cols-2">
+                <div className={i % 2 ? 'md:order-2' : ''}><h3 className="text-2xl font-extrabold">{i + 1}. {title}</h3><p className="mt-2 text-slate-700">{text}</p></div>
+                <div className="min-w-0 rounded-3xl border border-white/30 bg-gradient-to-br from-blue-600/30 to-violet-600/30 p-5">{view}</div>
+              </Reveal>
+            ))}
+              </div>
+            ) : (
+              <div className="grid gap-6 md:grid-cols-2">
+                <div className="space-y-2">
+                  {GUIDES[role].map(([title, text], i) => (
+                    <button key={title} aria-pressed={step === i} onClick={() => setStep(i)} className={`block w-full rounded-2xl border p-4 text-left ${step === i ? 'border-violet-400 bg-white/80' : 'border-violet-200 hover:bg-white/80'}`}>
+                      <b className="block">{i + 1}. {title}</b><span className="text-sm text-slate-700">{text}</span>
+                    </button>
+                  ))}
+                </div>
+                <div key={role + step} className="rs-on overflow-hidden rounded-3xl border border-white/30 bg-gradient-to-br from-blue-600/30 to-violet-600/30">
+                  {properties.length > 1 && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={properties[role === 'Manager' ? 1 : 0].images[0]} alt="" className="h-48 w-full object-cover" />
+                  )}
+                  <div className="space-y-2 p-5">
+                    <b className="block">{GUIDES[role][step][0]}</b>
+                    {GUIDES[role][step][2].map((row, i) => <Item key={row} i={i} className={`${card} text-sm`}>{row}</Item>)}
+                    <p className="text-xs text-white/85">Sample screen</p>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
 
-            <div className="flex-shrink-0 flex flex-col gap-3">
-              <Link
-                href="/login"
-                className="px-6 py-3.5 rounded-2xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs shadow-xl shadow-teal-500/20 text-center transition-all"
-              >
-                Launch PG Owner Portal
-              </Link>
-              <Link
-                href="/login"
-                className="px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs border border-white/20 text-center transition-all"
-              >
-                Add Sample Property Listing
-              </Link>
+        <section className="mx-auto w-full max-w-7xl px-4 sm:px-8">
+          <h2 className="text-3xl font-black sm:text-4xl">One platform, every part of PG life</h2>
+          <div className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+            {facilities.map(([Icon, name, info]) => (
+              <div key={name} className="group border-t-2 border-violet-300 pt-4 hover:border-violet-600">
+                <Icon className="h-6 w-6 text-violet-600 transition-transform group-hover:-translate-y-1" />
+                <h3 className="mt-3 font-extrabold">{name}</h3>
+                <p className="mt-1 text-sm text-slate-600">{info}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-8">
+          <div className="rounded-3xl border border-violet-300/20 bg-gradient-to-br from-violet-700 via-indigo-600 to-sky-600 p-6 sm:p-9 text-white">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/90">RoomSync platform map</p>
+            <h2 className="mt-2 text-3xl font-black">One connected place for every stay</h2>
+            <p className="mt-2 max-w-2xl text-sm text-white/85">A shared journey connects accommodation discovery, residents and property operations.</p>
+            <div className="mx-auto mt-8 max-w-sm rounded-2xl border border-violet-300/40 bg-violet-500/20 p-4 text-center">
+              <b className="text-xl">RoomSync</b><span className="mt-1 block text-xs text-white/90">Accommodation & stay management</span>
+            </div>
+            <div className="mx-auto h-7 w-px bg-violet-300/60" />
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                ['Discover', 'Find accommodation', 'Smart roommate matching', 'Property details', 'Enquiries & visits'],
+                ['Resident', 'Resident dashboard', 'Messaging & documents', 'Rent & payments', 'Complaints & reviews'],
+                ['Operations', 'Owner dashboard', 'Manager dashboard', 'Rooms & bed allocation', 'Resident management'],
+                ['Platform', 'Admin dashboard', 'Listing moderation', 'Account administration', 'Shared notifications'],
+              ].map(([group, ...items]) => <div key={group} className="rounded-2xl border border-white/30 bg-white/20 p-4"><h3 className="font-extrabold text-white/90">{group}</h3><ul className="mt-3 space-y-2">{items.map(item => <li key={item} className="rounded-lg border border-violet-200 bg-white/70 px-3 py-2 text-xs text-slate-800">{item}</li>)}</ul></div>)}
             </div>
           </div>
         </section>
 
-        {/* ACADEMIC DESIGN THINKING BANNER */}
-        <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-          <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2 text-indigo-700 font-extrabold text-xs uppercase tracking-wider">
-                <Award className="w-4 h-4" />
-                <span>IIT Madras DTD-DAD Academic Project</span>
-              </div>
-              <h3 className="text-xl font-black text-slate-900">
-                Design Thinking for Data-Driven App Development
-              </h3>
-              <p className="text-xs text-slate-500 max-w-2xl">
-                Topic: PG/Hostel Room Allocation & Matching — A Smart Accommodation and Roommate Compatibility Platform.
-                Demonstrating Desirability, Viability, and Feasibility through interactive client-side simulation.
-              </p>
+        <section className="mx-auto w-full max-w-7xl px-4 pb-20 sm:px-8">
+          <div className="rounded-3xl bg-gradient-to-br from-violet-700 to-violet-800 px-6 py-14 text-center text-white">
+            <h2 className="text-3xl font-black sm:text-4xl">Your Next Stay Starts Here.</h2>
+            <p className="mx-auto mt-3 max-w-md text-white/90">Find a place that feels right and people you feel comfortable living with.</p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <Link href="/onboarding" className={secondary}>Get Started</Link>
+              <Link href="/tenant/rooms" className={`${primary} border border-white/30`}>Explore PGs</Link>
             </div>
-
-            <Link
-              href="/login"
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-md transition-all self-start md:self-auto"
-            >
-              <span>Admin login</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
           </div>
         </section>
       </main>
-
       <Footer />
     </div>
   );

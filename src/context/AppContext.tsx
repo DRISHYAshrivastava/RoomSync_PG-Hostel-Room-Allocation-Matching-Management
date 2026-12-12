@@ -88,14 +88,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   // Load from LocalStorage on mount
   useEffect(() => {
     try {
-      if (localStorage.getItem('roomsync_ver') !== '3') {
-        localStorage.clear();
-        localStorage.setItem('roomsync_ver', '3');
-        return;
+      // Non-destructive migration: preserve unrelated app data and all existing RoomSync records.
+      // Missing keys are hydrated from the current demo defaults; known keys are parsed below.
+      const storedVersion = Number(localStorage.getItem('roomsync_ver') || '1');
+      if (!Number.isFinite(storedVersion) || storedVersion < 1) {
+        console.warn('Unknown RoomSync storage version; preserving existing browser data.');
       }
+      localStorage.setItem('roomsync_ver', '4');
 
       const savedTenant = localStorage.getItem(STORAGE_KEYS.TENANT);
-      if (savedTenant) setTenantProfileState(JSON.parse(savedTenant));
+      if (savedTenant) setTenantProfileState(JSON.parse(savedTenant.replaceAll('@demo.com', '@roomsync.com')));
 
       const savedProps = localStorage.getItem(STORAGE_KEYS.PROPERTIES);
       if (savedProps) setPropertiesState(JSON.parse(savedProps));
@@ -104,7 +106,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       if (savedRoommates) setRoommatesState(JSON.parse(savedRoommates));
 
       const savedEnqs = localStorage.getItem(STORAGE_KEYS.ENQUIRIES);
-      if (savedEnqs) setEnquiriesState(JSON.parse(savedEnqs));
+      if (savedEnqs) setEnquiriesState(JSON.parse(savedEnqs.replaceAll('@demo.com', '@roomsync.com')));
 
       const savedFavs = localStorage.getItem(STORAGE_KEYS.SAVED);
       if (savedFavs) setSavedPropertyIds(JSON.parse(savedFavs));
@@ -316,8 +318,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   };
 
   const resetDemoData = () => {
-    localStorage.clear();
-    localStorage.setItem('roomsync_ver', '3');
+    // Reset only RoomSync-owned keys; never erase other applications' localStorage.
+    Object.values(STORAGE_KEYS).forEach((key) => localStorage.removeItem(key));
+    localStorage.removeItem('roomsync_v3_store');
+    localStorage.setItem('roomsync_ver', '4');
     store.resetStore();
     setTenantProfileState(INITIAL_TENANT_PROFILE);
     setPropertiesState(INITIAL_PROPERTIES);
@@ -327,7 +331,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setComparePropertyIds(['prop-1', 'prop-6']);
     setShortlistRoommateIds(['rm-1', 'rm-2']);
     setConnectedRoommateIds(['rm-1']);
-    addToast('Demo State Reset', 'All records restored to original IITM DTD-DAD demonstration sample state.', 'info');
+    addToast('Demo State Reset', 'All records restored to the original RoomSync demo sample data.', 'info');
   };
 
   return (

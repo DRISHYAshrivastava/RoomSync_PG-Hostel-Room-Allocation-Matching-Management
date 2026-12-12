@@ -15,11 +15,11 @@ export default function TenantLayout({
 
   return (
     <RoleGuard allow="tenant">
-    <div className="min-h-screen bg-slate-50 flex flex-col">
+    <div className="min-h-screen text-slate-900 flex flex-col">
       <div className="flex-1 flex overflow-hidden">
         {/* Desktop Sidebar */}
         <aside aria-label="Tenant navigation sidebar" className="hidden md:block flex-shrink-0 sticky top-0 h-screen">
-          <Suspense fallback={<div className="w-64 bg-white h-full" />}>
+          <Suspense fallback={<div className="w-64 bg-violet-700 h-full" />}>
             <TenantSidebar />
           </Suspense>
         </aside>
@@ -28,14 +28,14 @@ export default function TenantLayout({
         {mobileMenuOpen && (
           <div className="fixed inset-0 z-50 flex md:hidden">
             <div
-              className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm"
+              className="fixed inset-0 bg-indigo-950/50 backdrop-blur-sm"
               onClick={() => setMobileMenuOpen(false)}
             />
-            <div className="relative flex-1 flex flex-col max-w-xs w-full bg-white z-10 shadow-2xl">
+            <div className="relative flex-1 flex flex-col max-w-xs w-full bg-gradient-to-b from-sky-700 via-indigo-600 to-violet-700 z-10 shadow-2xl">
               <div className="absolute top-3 right-3">
                 <button
                   onClick={() => setMobileMenuOpen(false)}
-                  className="p-1.5 rounded-full text-slate-400 hover:text-slate-700 bg-slate-100"
+                  className="p-1.5 rounded-full text-violet-700 bg-white"
                   aria-label="Close menu"
                 >
                   <X className="w-5 h-5" />

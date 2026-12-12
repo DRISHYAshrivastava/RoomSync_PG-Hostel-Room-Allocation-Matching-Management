@@ -1,39 +1,68 @@
 @import "tailwindcss";
 
 :root {
-  --background: #F8FAFC;
-  --foreground: #0F172A;
-  --color-primary-navy: #172554;
-  --color-brand-indigo: #4F46E5;
-  --color-brand-teal: #0D9488;
+  color-scheme: light;
+  --background: #e0f2fe;
+  --foreground: #1e1b4b;
+  --brand-purple: #7c3aed;
+  --brand-sky: #0284c7;
+  --surface: #ffffff;
 }
 
+html { scroll-behavior: smooth; }
 body {
-  background: var(--background);
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e0f2fe 0%, #ede9fe 50%, #f5f3ff 100%) fixed;
   color: var(--foreground);
   font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color .25s ease, color .25s ease;
+}
+* { scrollbar-width: thin; scrollbar-color: #a78bfa transparent; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #a78bfa; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #7c3aed; }
+
+a, button, input, select, textarea { transition: color .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid rgb(139 92 246 / .35);
+  outline-offset: 2px;
+}
+.btn-mini { display:inline-flex; align-items:center; gap:4px; color:#fff; font-size:11px; font-weight:700; padding:7px 11px; border-radius:10px; box-shadow: 0 4px 12px rgb(15 23 42 / .12); }
+.btn-mini:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.theme-toggle { flex: 0 0 auto; }
+.theme-toggle:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgb(109 40 217 / .12); }
+
+@keyframes float-soft { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-5px) } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: translateY(0) } }
+.animate-in { animation: fade-up .35s ease both; }
+main > div { animation: fade-up .28s ease both; }
+.card-hover, [class*="hover:shadow"]:hover { transform: translateY(-2px); }
+
+/* One light sky-blue / purple theme shared by every portal. */
+select, input, textarea { color: #0f172a; }
+input::placeholder, textarea::placeholder { color: #94a3b8; }
+select option { color: #0f172a; background: #fff; }
+.bg-white { box-shadow: 0 1px 2px rgb(109 40 217 / .04); }
+main .bg-white.rounded-2xl, main .bg-white.rounded-3xl, main .bg-white.rounded-xl { box-shadow: 0 6px 22px rgb(99 102 241 / .10); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
-/* Custom subtle scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
+.animate-float-soft { animation: float-soft 4.5s ease-in-out infinite; }
+@keyframes slide-in-soft { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 
-::-webkit-scrollbar-track {
-  background: transparent;
+/* Homepage previews */
+.rs-wait .rs-item { opacity: 0; }
+.rs-on .rs-item { animation: fade-up .5s ease both; }
+.rs-on .rs-line { animation: rs-grow .8s .7s ease both; }
+@keyframes rs-grow { from { transform: scaleX(0) } }
+.rs-float { min-width: 0; animation: float-soft 6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rs-wait .rs-item { opacity: 1; }
+  .rs-on .rs-item, .rs-on .rs-line, .rs-float { animation: none; }
 }
-
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
-}
-
-.btn-mini { display:inline-flex; align-items:center; gap:4px; color:#fff; font-size:11px; font-weight:700; padding:6px 10px; border-radius:10px; }
-.btn-mini:hover { filter: brightness(1.1); }

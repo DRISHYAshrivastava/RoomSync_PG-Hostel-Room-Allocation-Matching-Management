@@ -31,7 +31,7 @@ export default function PhotoPicker({
   photos, onChange, max = 4, dark = false,
 }: { photos: string[]; onChange: (p: string[]) => void; max?: number; dark?: boolean }) {
   const ref = useRef<HTMLInputElement>(null);
-  const box = dark ? 'border-slate-700 bg-slate-900 text-slate-300' : 'border-slate-300 bg-white text-slate-600';
+  const box = dark ? 'border-violet-200 bg-white text-slate-700' : 'border-violet-300 bg-white text-slate-600';
 
   const add = async (files: FileList | null) => {
     if (!files) return;
@@ -46,11 +46,11 @@ export default function PhotoPicker({
     <div className="space-y-2">
       <div className="flex flex-wrap gap-2">
         {photos.map((p, i) => (
-          <div key={i} className="relative w-20 h-20 rounded-xl overflow-hidden border border-slate-300">
+          <div key={i} className="relative w-20 h-20 rounded-xl overflow-hidden border border-violet-300">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={p} alt={`Upload ${i + 1}`} className="w-full h-full object-cover" />
             <button type="button" onClick={() => onChange(photos.filter((_, j) => j !== i))}
-              className="absolute top-0.5 right-0.5 bg-black/70 text-white rounded-full p-0.5" aria-label="Remove photo">
+              className="absolute top-0.5 right-0.5 bg-indigo-950/70 text-white rounded-full p-0.5" aria-label="Remove photo">
               <X className="w-3 h-3" />
             </button>
           </div>
@@ -65,7 +65,7 @@ export default function PhotoPicker({
       <input ref={ref} type="file" accept="image/*" multiple hidden onChange={(e) => { add(e.target.files); e.target.value = ''; }} />
       {photos.length < max && (
         <button type="button" onClick={() => onChange([...photos, SAMPLE_PHOTOS[photos.length % SAMPLE_PHOTOS.length]])}
-          className="inline-flex items-center gap-1 text-[11px] font-bold text-indigo-500 hover:text-indigo-400">
+          className="inline-flex items-center gap-1 text-[11px] font-bold text-indigo-600 hover:text-indigo-700">
           <Sparkles className="w-3 h-3" /> Add a sample photo (for demo)
         </button>
       )}

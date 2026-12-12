@@ -60,11 +60,11 @@ export default function SendEnquiryModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 animate-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-white/90 backdrop-blur-sm animate-in fade-in duration-200">
+      <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-violet-200 animate-in zoom-in-95 duration-200">
         {submitted ? (
           <div className="py-8 text-center space-y-3">
-            <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto animate-bounce">
+            <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto animate-bounce">
               <CheckCircle2 className="w-8 h-8" />
             </div>
             <h3 className="text-xl font-extrabold text-slate-900">
@@ -77,7 +77,7 @@ export default function SendEnquiryModal({
         ) : (
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* Header */}
-            <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
+            <div className="flex items-start justify-between gap-3 border-b border-violet-100 pb-4">
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">
                   Direct Owner Enquiry
@@ -85,31 +85,31 @@ export default function SendEnquiryModal({
                 <h3 className="text-lg font-extrabold text-slate-900 mt-1">
                   Enquire for {property.name}
                 </h3>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-600">
                   {property.locality}, {property.city} • {formatINR(property.monthlyRent)}/mo
                 </p>
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                className="p-1.5 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+                className="p-1.5 rounded-full text-slate-500 hover:text-slate-700 hover:bg-violet-100"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Tenant details recap */}
-            <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-100 text-xs space-y-1">
+            <div className="bg-violet-50 p-3.5 rounded-2xl border border-violet-100 text-xs space-y-1">
               <div className="flex justify-between text-slate-700">
-                <span className="text-slate-500">Enquiring as:</span>
+                <span className="text-slate-600">Enquiring as:</span>
                 <strong className="font-semibold text-slate-900">{tenant.name}</strong>
               </div>
               <div className="flex justify-between text-slate-700">
-                <span className="text-slate-500">College / Workplace:</span>
+                <span className="text-slate-600">College / Workplace:</span>
                 <span className="font-medium">{tenant.collegeOrWorkplace}</span>
               </div>
               <div className="flex justify-between text-slate-700">
-                <span className="text-slate-500">Contact:</span>
+                <span className="text-slate-600">Contact:</span>
                 <span className="font-medium">{tenant.phone}</span>
               </div>
             </div>
@@ -125,7 +125,7 @@ export default function SendEnquiryModal({
                 required
                 value={moveInDate}
                 onChange={(e) => setMoveInDate(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-violet-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:border-indigo-500"
               />
             </div>
 
@@ -140,7 +140,7 @@ export default function SendEnquiryModal({
                 required
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 leading-relaxed"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-violet-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:border-indigo-500 leading-relaxed"
                 placeholder="Include details about your course, schedule, or room preferences..."
               />
             </div>
@@ -150,14 +150,14 @@ export default function SendEnquiryModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100"
+                className="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-violet-100"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-md shadow-indigo-500/20 active:scale-95 transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-600 to-violet-600 hover:from-sky-700 to-violet-700 text-white text-xs font-bold shadow-md shadow-indigo-500/20 active:scale-95 transition-all"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>{submitting ? 'Transmitting...' : 'Send Enquiry'}</span>

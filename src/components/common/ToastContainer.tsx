@@ -14,7 +14,7 @@ export default function ToastContainer() {
       {toasts.map((toast) => {
         let Icon = CheckCircle2;
         let borderClass = 'border-emerald-200 bg-emerald-50/95 text-emerald-900';
-        let iconColor = 'text-emerald-600';
+        let iconColor = 'text-emerald-700';
 
         if (toast.type === 'error') {
           Icon = XCircle;
@@ -23,7 +23,7 @@ export default function ToastContainer() {
         } else if (toast.type === 'warning') {
           Icon = AlertCircle;
           borderClass = 'border-amber-200 bg-amber-50/95 text-amber-900';
-          iconColor = 'text-amber-600';
+          iconColor = 'text-amber-700';
         } else if (toast.type === 'info') {
           Icon = Info;
           borderClass = 'border-indigo-200 bg-indigo-50/95 text-indigo-900';
@@ -46,7 +46,7 @@ export default function ToastContainer() {
             </div>
             <button
               onClick={() => removeToast(toast.id)}
-              className="text-slate-400 hover:text-slate-700 transition-colors -mr-1 -mt-1 p-1 rounded-md"
+              className="text-slate-500 hover:text-slate-700 transition-colors -mr-1 -mt-1 p-1 rounded-md"
               aria-label="Dismiss notification"
             >
               <X className="w-3.5 h-3.5" />

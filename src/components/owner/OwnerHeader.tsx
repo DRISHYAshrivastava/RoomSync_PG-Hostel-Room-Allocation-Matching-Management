@@ -22,27 +22,27 @@ export default function OwnerHeader({
   const pendingCount = enquiries.filter((e) => e.status === 'pending').length;
 
   return (
-    <header className="bg-slate-900 border-b border-slate-800 px-4 sm:px-8 py-3.5 sticky top-0 z-30 text-white">
+    <header className="bg-white/90 backdrop-blur border-b border-violet-200 shadow-sm shadow-violet-200/50 px-4 sm:px-8 py-3 sticky top-0 z-30 text-slate-900">
       <div className="flex items-center justify-between gap-4">
         {/* Left: Mobile trigger & Page titles */}
         <div className="flex items-center gap-3">
           <button
             onClick={onOpenMobileMenu}
-            className="md:hidden p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            className="md:hidden p-2 rounded-xl text-violet-700 hover:bg-violet-100 transition-colors"
             aria-label="Open sidebar"
           >
             <Menu className="w-5 h-5" />
           </button>
 
           <div>
-            <h1 className="text-lg sm:text-xl font-black text-white tracking-tight flex items-center gap-2">
+            <h1 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight flex items-center gap-2">
               <span>{title || 'Welcome back, Demo Owner'}</span>
-              <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-bold text-teal-300 bg-teal-500/20 px-2 py-0.5 rounded-full border border-teal-400/30">
+              <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-bold text-sky-800 bg-sky-100 px-2 py-0.5 rounded-full border border-sky-300">
                 Verified Host
               </span>
             </h1>
             {subtitle && (
-              <p className="text-xs text-slate-400 hidden sm:block mt-0.5">
+              <p className="text-xs text-slate-600 hidden sm:block mt-0.5">
                 {subtitle}
               </p>
             )}
@@ -53,7 +53,7 @@ export default function OwnerHeader({
         <div className="flex items-center gap-2.5 sm:gap-3">
           <Link
             href="/owner/rooms/add"
-            className="hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs shadow-md transition-all active:scale-95"
+            className="hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-sky-600 to-violet-600 hover:from-sky-700 hover:to-violet-700 text-white font-bold text-xs shadow-md shadow-violet-300/50 transition-all active:scale-95"
           >
             <Plus className="w-4 h-4" />
             <span>Add Property</span>
@@ -61,17 +61,18 @@ export default function OwnerHeader({
 
           <Link
             href="/owner/requests"
-            className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors relative"
+            className="p-2 rounded-xl text-violet-700 hover:bg-violet-100 transition-colors relative"
             title="Pending enquiries"
           >
             <Bell className="w-4 h-4" />
             {pendingCount > 0 && (
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-teal-400 ring-2 ring-slate-900" />
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white" />
             )}
           </Link>
+          <LogoutButton />
         </div>
       </div>
-    <div className="flex items-center gap-3 mt-3 flex-wrap"><PropertySwitcher /><LogoutButton /></div>
+      <div className="flex items-center gap-3 mt-2.5 flex-wrap"><PropertySwitcher /></div>
     </header>
   );
 }

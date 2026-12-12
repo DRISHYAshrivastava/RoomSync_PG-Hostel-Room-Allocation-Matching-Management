@@ -9,11 +9,11 @@ export default function PropertySwitcher() {
   const { properties, currentAccount, activePropertyId, setActivePropertyId } = useApp();
   const mine = properties.filter((p) => p.ownerId === currentAccount?.id);
   return (
-    <label className="flex items-center gap-2 text-xs font-bold text-slate-300">
-      <Building2 className="w-4 h-4 text-teal-400" />
+    <label className="flex items-center gap-2 text-xs font-bold text-slate-700">
+      <Building2 className="w-4 h-4 text-violet-600" />
       <span className="hidden sm:inline">Viewing:</span>
       <select value={activePropertyId} onChange={(e) => setActivePropertyId(e.target.value)}
-        className="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white">
+        className="bg-white border border-violet-300 rounded-lg px-2 py-1.5 text-xs text-slate-900">
         <option value="all">All my properties ({mine.length})</option>
         {mine.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
       </select>

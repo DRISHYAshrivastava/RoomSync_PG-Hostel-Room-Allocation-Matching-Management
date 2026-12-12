@@ -23,36 +23,36 @@ export default function ManagerDashboard() {
     ['Vacant beds', `${vacant}`, 'bg-emerald-50 text-emerald-800'],
     ['On notice', `${notice}`, 'bg-amber-50 text-amber-800'],
     ['Open complaints', `${cs.filter((c) => !['confirmed', 'resolved'].includes(c.status)).length}`, 'bg-rose-50 text-rose-800'],
-    ['Rent balance due', formatINR(balance), 'bg-slate-100 text-slate-800'],
+    ['Rent balance due', formatINR(balance), 'bg-violet-100 text-slate-800'],
   ];
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
-        {stats.map(([l, v, c]) => (<div key={l} className={`rounded-2xl p-4 ${c}`}><p className="text-[11px] font-bold uppercase opacity-70">{l}</p><p className="text-2xl font-black">{v}</p></div>))}
+        {stats.map(([l, v, c]) => (<div key={l} className={`rounded-2xl p-4 border border-violet-200 shadow-sm ${c}`}><p className="text-[11px] font-bold uppercase opacity-90">{l}</p><p className="text-2xl font-black">{v}</p></div>))}
       </div>
       <div className="grid lg:grid-cols-2 gap-4">
-        <section className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+        <section className="bg-white rounded-2xl border border-violet-200 p-5 space-y-3">
           <h2 className="font-extrabold text-slate-900">Enquiries & visits</h2>
-          {enq.length === 0 && <p className="text-sm text-slate-500">No enquiries for this property.</p>}
+          {enq.length === 0 && <p className="text-sm text-slate-600">No enquiries for this property.</p>}
           {enq.slice(0, 5).map((e) => (
-            <div key={e.id} className="border border-slate-200 rounded-xl p-3 text-sm space-y-1">
+            <div key={e.id} className="border border-violet-200 rounded-xl p-3 text-sm space-y-1">
               <div className="flex justify-between"><b>{e.tenantName}</b><StatusBadge value={e.status === 'pending' ? 'open' : e.status === 'visit-scheduled' ? 'assigned' : e.status === 'rejected' ? 'escalated' : 'confirmed'} /></div>
-              <p className="text-xs text-slate-500">{e.tenantCollege} · move-in {e.preferredMoveInDate}{e.visitDate ? ` · visit ${e.visitDate}` : ''}</p>
+              <p className="text-xs text-slate-600">{e.tenantCollege} · move-in {e.preferredMoveInDate}{e.visitDate ? ` · visit ${e.visitDate}` : ''}</p>
               <div className="flex gap-2 pt-1">
                 {e.status === 'pending' && <>
-                  <button onClick={() => updateEnquiryStatus(e.id, 'visit-scheduled', 'Sat, 11:00 AM')} className="btn-mini bg-indigo-600">Book visit (Sat 11:00)</button>
-                  <button onClick={() => updateEnquiryStatus(e.id, 'accepted')} className="btn-mini bg-teal-600">Accept</button></>}
+                  <button onClick={() => updateEnquiryStatus(e.id, 'visit-scheduled', 'Sat, 11:00 AM')} className="btn-mini bg-gradient-to-r from-sky-600 to-violet-600">Book visit (Sat 11:00)</button>
+                  <button onClick={() => updateEnquiryStatus(e.id, 'accepted')} className="btn-mini bg-sky-700">Accept</button></>}
                 {e.status === 'visit-scheduled' && <button onClick={() => updateEnquiryStatus(e.id, 'completed')} className="btn-mini bg-emerald-600">Mark joined</button>}
               </div>
             </div>
           ))}
         </section>
-        <section className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+        <section className="bg-white rounded-2xl border border-violet-200 p-5 space-y-3">
           <div className="flex justify-between items-center"><h2 className="font-extrabold text-slate-900">Latest complaints</h2><Link href="/manager/complaints" className="text-xs font-bold text-indigo-600">Manage all</Link></div>
           {cs.slice(0, 5).map((c) => (
-            <div key={c.id} className="flex items-center justify-between text-sm border-b border-slate-100 pb-2"><span><b>{c.id}</b> {c.title}</span><StatusBadge value={c.status} /></div>
+            <div key={c.id} className="flex items-center justify-between text-sm border-b border-violet-100 pb-2"><span><b>{c.id}</b> {c.title}</span><StatusBadge value={c.status} /></div>
           ))}
-          {cs.length === 0 && <p className="text-sm text-slate-500">No complaints. 🎉</p>}
+          {cs.length === 0 && <p className="text-sm text-slate-600">No complaints. 🎉</p>}
         </section>
       </div>
     </div>

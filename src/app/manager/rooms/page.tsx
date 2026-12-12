@@ -15,11 +15,11 @@ export default function ManagerRooms() {
   return (
     <div className="space-y-4">
       <div><h1 className="text-2xl font-black text-slate-900">Room & bed availability</h1>
-        <p className="text-sm text-slate-500">Update before confirming a bed. Changes show instantly to tenants searching for rooms.</p></div>
+        <p className="text-sm text-slate-600">Update before confirming a bed. Changes show instantly to tenants searching for rooms.</p></div>
       <div className="flex gap-3 text-xs font-bold">{(['occupied', 'vacant', 'notice'] as BedStatus[]).map((s) => <span key={s} className={`px-2 py-1 rounded-lg border ${COLOR[s]}`}>{s}</span>)}</div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
         {mine.map((r) => (
-          <div key={r.id} className="bg-white border border-slate-200 rounded-2xl p-4 space-y-2">
+          <div key={r.id} className="bg-white border border-violet-200 rounded-2xl p-4 space-y-2">
             <p className="font-black text-slate-900">Room {r.roomNo}</p>
             {r.beds.map((b) => {
               const who = residents.find((x) => x.id === b.residentId);

@@ -13,7 +13,7 @@ export default function ManagerComplaints() {
   return (
     <div className="space-y-4">
       <div><h1 className="text-2xl font-black text-slate-900">Complaints & maintenance</h1>
-        <p className="text-sm text-slate-500">Open → Assigned → In progress → Fixed → Resident confirms.</p></div>
+        <p className="text-sm text-slate-600">Open → Assigned → In progress → Fixed → Resident confirms.</p></div>
       <ComplaintBoard list={mine} actor={manager?.name || 'Manager'} mode="manager" />
     </div>
   );

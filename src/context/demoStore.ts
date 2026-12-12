@@ -29,7 +29,7 @@ export function useDemoStore(
     try {
       const raw = localStorage.getItem(KEY);
       if (raw) {
-        const d = JSON.parse(raw);
+        const d = JSON.parse(raw.replaceAll('@demo.com', '@roomsync.com'));
         if (d.accounts) setAccounts(d.accounts);
         if (d.complaints) setComplaints(d.complaints);
         if (d.reviews) setReviews(d.reviews);
@@ -96,11 +96,11 @@ export function useDemoStore(
       phone: data.phone, ownerId, propertyIds: [data.propertyId], status: 'active',
     };
     setAccounts((p) => [...p, acc]);
-    addToast('Manager added', `${data.name} can log in with ${data.email} / 123.`, 'success');
+    addToast('Manager added', `${data.name} can now log in with ${data.email}.`, 'success');
     return true;
   };
   const assignManagerProperty = (id: string, propertyId: string) => {
-    setAccounts((p) => p.map((a) => (a.id === id ? { ...a, propertyIds: [propertyId] } : a)));
+    setAccounts((p) => p.map((a) => a.id === id ? { ...a, propertyIds: (a.propertyIds || []).includes(propertyId) ? (a.propertyIds || []).filter((pid) => pid !== propertyId) : [...(a.propertyIds || []), propertyId] } : a));
     addToast('Manager reassigned', 'Property access updated.', 'success');
   };
   const toggleSuspend = (id: string) => {
@@ -109,12 +109,9 @@ export function useDemoStore(
   };
 
   const removeProperty = (id: string, silent = false) => {
+    // Remove the public listing but retain stays, beds, complaints and reviews as history.
     setProperties((p) => p.filter((x) => x.id !== id));
-    setRooms((p) => p.filter((r) => r.propertyId !== id));
-    setResidents((p) => p.filter((r) => r.propertyId !== id));
-    setComplaints((p) => p.filter((c) => c.propertyId !== id));
-    setReviews((p) => p.filter((r) => r.propertyId !== id));
-    setAccounts((p) => p.map((a) => (a.role === 'manager' && a.propertyIds?.includes(id) ? { ...a, propertyIds: [] } : a)));
+    setAccounts((p) => p.map((a) => (a.role === 'manager' && a.propertyIds?.includes(id) ? { ...a, propertyIds: a.propertyIds.filter((propertyId) => propertyId !== id) } : a)));
     setActivePropertyId('all');
     if (!silent) addToast('Property removed', 'Listing, rooms, residents and complaints for it were removed.', 'warning');
   };
@@ -123,7 +120,6 @@ export function useDemoStore(
     const acc = accounts.find((a) => a.id === id);
     if (!acc) return;
     if (acc.role === 'owner') {
-      properties.filter((p) => p.ownerId === id).forEach((p) => removeProperty(p.id, true));
       setAccounts((p) => p.filter((a) => a.id !== id && a.ownerId !== id));
     } else {
       setAccounts((p) => p.filter((a) => a.id !== id));

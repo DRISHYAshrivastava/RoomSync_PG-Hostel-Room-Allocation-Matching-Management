@@ -196,7 +196,7 @@ function RoomsDiscoveryContent() {
           <h2 className="text-2xl font-black text-slate-900 tracking-tight">
             Explore Verified Accommodations
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-slate-600 mt-0.5">
             Real PG and hostel rooms across Chandigarh, Mohali & Kharar with instant compatibility scoring
           </p>
         </div>
@@ -204,18 +204,18 @@ function RoomsDiscoveryContent() {
         {/* Search Input & Mobile Filter Toggle */}
         <div className="flex items-center gap-2 max-w-md w-full">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="Search by PG name, sector, or landmark..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 shadow-sm"
+              className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-violet-200 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:border-indigo-500 shadow-sm"
             />
           </div>
           <button
             onClick={() => setMobileFilterOpen(!mobileFilterOpen)}
-            className="md:hidden flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 shadow-sm"
+            className="md:hidden flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-violet-200 bg-white text-xs font-semibold text-slate-700 shadow-sm"
           >
             <Filter className="w-4 h-4" />
             <span>Filters</span>
@@ -229,9 +229,9 @@ function RoomsDiscoveryContent() {
         <div
           className={`${
             mobileFilterOpen ? 'block' : 'hidden'
-          } md:block md:col-span-1 bg-white rounded-2xl border border-slate-200/90 p-5 space-y-6 shadow-sm sticky top-[95px] max-h-[calc(100vh-115px)] overflow-y-auto`}
+          } md:block md:col-span-1 bg-white rounded-2xl border border-violet-200 p-5 space-y-6 shadow-sm sticky top-[95px] max-h-[calc(100vh-115px)] overflow-y-auto`}
         >
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div className="flex items-center justify-between border-b border-violet-100 pb-3">
             <div className="flex items-center gap-2">
               <SlidersHorizontal className="w-4 h-4 text-indigo-600" />
               <h3 className="font-extrabold text-sm text-slate-900">Filters</h3>
@@ -252,14 +252,14 @@ function RoomsDiscoveryContent() {
               className={`w-full flex items-center justify-between p-2.5 rounded-xl border text-xs font-semibold transition-all ${
                 onlySaved
                   ? 'bg-rose-50 border-rose-200 text-rose-700'
-                  : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                  : 'bg-violet-50 border-violet-200 text-slate-700 hover:bg-violet-100'
               }`}
             >
               <span className="flex items-center gap-1.5">
                 <Heart className={`w-3.5 h-3.5 ${onlySaved ? 'fill-rose-600 text-rose-600' : ''}`} />
                 Show Shortlisted Only
               </span>
-              <span className="text-[10px] bg-white px-2 py-0.5 rounded-full border border-slate-200">
+              <span className="text-[10px] bg-white px-2 py-0.5 rounded-full border border-violet-200">
                 {savedPropertyIds.length}
               </span>
             </button>
@@ -273,7 +273,7 @@ function RoomsDiscoveryContent() {
             <select
               value={selectedLocality}
               onChange={(e) => setSelectedLocality(e.target.value)}
-              className="w-full p-2.5 rounded-xl border border-slate-200 text-xs bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+              className="w-full p-2.5 rounded-xl border border-violet-200 text-xs bg-violet-50 focus:outline-none focus:ring-2 focus:ring-indigo-300"
             >
               {localities.map((loc) => (
                 <option key={loc.value} value={loc.value}>
@@ -302,7 +302,7 @@ function RoomsDiscoveryContent() {
               onChange={(e) => setMaxBudget(Number(e.target.value))}
               className="w-full accent-indigo-600 cursor-pointer"
             />
-            <div className="flex justify-between text-[10px] text-slate-400 mt-1">
+            <div className="flex justify-between text-[10px] text-slate-500 mt-1">
               <span>₹5,000</span>
               <span>₹10,000</span>
               <span>₹15,000</span>
@@ -326,8 +326,8 @@ function RoomsDiscoveryContent() {
                   onClick={() => setSelectedRoomType(rt.value)}
                   className={`py-1.5 px-2 rounded-lg border text-center font-medium transition-all ${
                     selectedRoomType === rt.value
-                      ? 'bg-indigo-600 text-white border-indigo-600 font-semibold'
-                      : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
+                      ? 'bg-gradient-to-r from-sky-600 to-violet-600 text-white border-indigo-600 font-semibold'
+                      : 'bg-violet-50 border-violet-200 text-slate-600 hover:bg-violet-100'
                   }`}
                 >
                   {rt.label}
@@ -353,8 +353,8 @@ function RoomsDiscoveryContent() {
                   onClick={() => setSelectedGender(g.value)}
                   className={`py-1.5 px-2 rounded-lg border text-center font-medium transition-all ${
                     selectedGender === g.value
-                      ? 'bg-indigo-600 text-white border-indigo-600 font-semibold'
-                      : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
+                      ? 'bg-gradient-to-r from-sky-600 to-violet-600 text-white border-indigo-600 font-semibold'
+                      : 'bg-violet-50 border-violet-200 text-slate-600 hover:bg-violet-100'
                   }`}
                 >
                   {g.label}
@@ -371,7 +371,7 @@ function RoomsDiscoveryContent() {
             <select
               value={selectedFood}
               onChange={(e) => setSelectedFood(e.target.value)}
-              className="w-full p-2.5 rounded-xl border border-slate-200 text-xs bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+              className="w-full p-2.5 rounded-xl border border-violet-200 text-xs bg-violet-50 focus:outline-none focus:ring-2 focus:ring-indigo-300"
             >
               <option value="all">All Food Arrangements</option>
               <option value="vegetarian">Pure Vegetarian Only</option>
@@ -415,7 +415,7 @@ function RoomsDiscoveryContent() {
                     className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg border text-xs text-left transition-colors ${
                       checked
                         ? 'border-indigo-300 bg-indigo-50 text-indigo-900 font-semibold'
-                        : 'border-slate-100 text-slate-600 hover:bg-slate-50'
+                        : 'border-violet-100 text-slate-600 hover:bg-violet-50'
                     }`}
                   >
                     <span>{amenity}</span>
@@ -430,22 +430,22 @@ function RoomsDiscoveryContent() {
         {/* Room Listings Right Column */}
         <div className="md:col-span-3 space-y-5">
           {/* Controls Bar: Count and Sort */}
-          <div className="bg-white p-3.5 rounded-2xl border border-slate-200/90 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+          <div className="bg-white p-3.5 rounded-2xl border border-violet-200 flex flex-wrap items-center justify-between gap-3 shadow-sm">
             <div className="text-xs text-slate-600 font-medium">
               Showing <strong className="text-slate-900 font-bold">{filteredProperties.length}</strong> matching accommodations
               {onlySaved && ' (Shortlisted)'}
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="text-xs text-slate-500 font-medium hidden sm:inline">
+              <span className="text-xs text-slate-600 font-medium hidden sm:inline">
                 Sort by:
               </span>
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as any)}
-                className="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="text-xs font-semibold bg-violet-50 border border-violet-200 rounded-xl px-3 py-1.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-300"
               >
-                <option value="recommended">Best Compatibility (Algorithm)</option>
+                <option value="recommended">Best Compatibility (AI Match)</option>
                 <option value="price-asc">Rent: Low to High</option>
                 <option value="price-desc">Rent: High to Low</option>
                 <option value="distance">Nearest to Campus</option>
@@ -465,19 +465,19 @@ function RoomsDiscoveryContent() {
               ))}
             </div>
           ) : (
-            <div className="bg-white rounded-2xl border border-slate-200/90 p-12 text-center space-y-3">
-              <div className="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+            <div className="bg-white rounded-2xl border border-violet-200 p-12 text-center space-y-3">
+              <div className="w-12 h-12 rounded-full bg-violet-100 text-slate-500 flex items-center justify-center mx-auto">
                 <Search className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold text-slate-800">
                 No matching accommodations found
               </h3>
-              <p className="text-xs text-slate-500 max-w-sm mx-auto">
+              <p className="text-xs text-slate-600 max-w-sm mx-auto">
                 Try widening your budget, distance slider, or removing specific amenity filters.
               </p>
               <button
                 onClick={resetFilters}
-                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors"
+                className="px-4 py-2 rounded-xl bg-gradient-to-r from-sky-600 to-violet-600 hover:from-sky-700 to-violet-700 text-white text-xs font-bold transition-colors"
               >
                 Reset All Filters
               </button>
@@ -491,7 +491,7 @@ function RoomsDiscoveryContent() {
 
 export default function RoomsDiscoveryPage() {
   return (
-    <Suspense fallback={<div className="p-8 text-center text-slate-500">Loading discovery engine...</div>}>
+    <Suspense fallback={<div className="p-8 text-center text-slate-600">Loading discovery engine...</div>}>
       <RoomsDiscoveryContent />
     </Suspense>
   );

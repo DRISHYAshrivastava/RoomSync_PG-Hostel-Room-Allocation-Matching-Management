@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useApp } from '@/context/AppContext';
 import {
@@ -47,7 +48,7 @@ export default function AdminSidebar({ onCloseMobile }: AdminSidebarProps) {
   ];
 
   return (
-    <div className="w-64 bg-slate-900 text-slate-100 border-r border-slate-800 h-full flex flex-col justify-between py-5 px-4 select-none">
+    <div className="w-64 bg-gradient-to-b from-sky-700 via-indigo-600 to-violet-700 text-white shadow-xl shadow-violet-300/40 h-full flex flex-col justify-between py-5 px-4 select-none">
       <div>
         {/* Logo */}
         <div className="px-2 mb-6">
@@ -56,14 +57,12 @@ export default function AdminSidebar({ onCloseMobile }: AdminSidebarProps) {
             onClick={onCloseMobile}
             className="flex items-center gap-2.5 group"
           >
-            <div className="w-9 h-9 rounded-xl bg-purple-600 flex items-center justify-center text-white shadow-md shadow-purple-600/30">
-              <ShieldCheck className="w-5 h-5 text-white" />
-            </div>
+            <div className="w-10 h-10 rounded-xl overflow-hidden bg-white shadow-md"><Image src="/roomsync-logo.webp" alt="RoomSync" width={80} height={80} className="w-full h-full object-contain" /></div>
             <div>
               <span className="font-extrabold text-lg text-white tracking-tight">
-                Room<span className="text-purple-400">Sync</span>
+                Room<span className="text-sky-200">Sync</span>
               </span>
-              <span className="block text-[10px] text-purple-300 font-semibold uppercase tracking-wider">
+              <span className="block text-[10px] text-white/85 font-semibold uppercase tracking-wider">
                 Admin Control Panel
               </span>
             </div>
@@ -72,7 +71,7 @@ export default function AdminSidebar({ onCloseMobile }: AdminSidebarProps) {
 
         {/* Navigation */}
         <div className="space-y-1">
-          <div className="px-2 pb-2 text-[11px] font-bold tracking-wider text-slate-400 uppercase">
+          <div className="px-2 pb-2 text-[11px] font-bold tracking-wider text-white/85 uppercase">
             Platform Supervision
           </div>
           {links.map((item) => {
@@ -85,20 +84,20 @@ export default function AdminSidebar({ onCloseMobile }: AdminSidebarProps) {
                 onClick={onCloseMobile}
                 className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all ${
                   isActive
-                    ? 'bg-purple-600 text-white shadow-md shadow-purple-600/30'
-                    : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                    ? 'bg-white text-violet-700 shadow-md'
+                    : 'text-white hover:bg-white/20'
                 }`}
               >
                 <div className="flex items-center gap-2.5">
                   <Icon
                     className={`w-4 h-4 ${
-                      isActive ? 'text-white' : 'text-slate-400'
+                      isActive ? 'text-violet-600' : 'text-white'
                     }`}
                   />
                   <span>{item.label}</span>
                 </div>
                 {item.badge && (
-                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-slate-800 text-purple-300">
+                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-white text-violet-700">
                     {item.badge}
                   </span>
                 )}
@@ -109,13 +108,13 @@ export default function AdminSidebar({ onCloseMobile }: AdminSidebarProps) {
       </div>
 
       {/* Academic Prototype Footnote & Demo Reset */}
-      <div className="mt-6 pt-4 border-t border-slate-800 px-2 space-y-3">
-        <div className="p-3 rounded-xl bg-purple-950/40 border border-purple-800/40 text-xs">
-          <div className="flex items-center gap-1.5 text-purple-300 font-bold mb-1">
+      <div className="mt-6 pt-4 border-t border-white/30 px-2 space-y-3">
+        <div className="p-3 rounded-xl bg-white/15 border border-white/30 text-xs">
+          <div className="flex items-center gap-1.5 text-white font-bold mb-1">
             <Award className="w-3.5 h-3.5" />
             <span>Privacy by design</span>
           </div>
-          <p className="text-[11px] text-slate-400 leading-snug">
+          <p className="text-[11px] text-white/90 leading-snug">
             Admins see platform-level data only. Tenant personal data is hidden for privacy.
           </p>
         </div>
@@ -126,7 +125,7 @@ export default function AdminSidebar({ onCloseMobile }: AdminSidebarProps) {
               resetDemoData();
             }
           }}
-          className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold transition-all border border-slate-700"
+          className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl bg-white hover:bg-violet-50 text-violet-700 text-xs font-bold transition-all border border-white"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           <span>Reset demo data</span>

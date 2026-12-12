@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: 'RoomSync — Smart PG & Hostel Room Allocation and Roommate Matching',
   description:
-    'Design Thinking for Data-Driven App Development (DTD-DAD) academic project prototype at IIT Madras. Intelligent accommodation and roommate compatibility platform.',
+    'AI-assisted accommodation discovery, explainable roommate compatibility matching, and PG management.',
 };
 
 export default function RootLayout({
@@ -30,7 +30,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#F8FAFC] text-slate-900 font-sans">
+      <body className="min-h-full flex flex-col text-slate-900 font-sans">
         <AppProvider>
           <div className="flex-1 flex flex-col">{children}</div>
           <ToastContainer />

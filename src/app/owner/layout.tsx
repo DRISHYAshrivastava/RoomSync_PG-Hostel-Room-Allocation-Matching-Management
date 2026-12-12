@@ -15,11 +15,11 @@ export default function OwnerLayout({
 
   return (
     <RoleGuard allow="owner">
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
+    <div className="min-h-screen text-slate-900 flex flex-col">
       <div className="flex-1 flex overflow-hidden">
         {/* Desktop Sidebar */}
         <aside aria-label="Owner navigation sidebar" className="hidden md:block flex-shrink-0 sticky top-0 h-screen">
-          <Suspense fallback={<div className="w-64 bg-slate-900 h-full" />}>
+          <Suspense fallback={<div className="w-64 bg-violet-700 h-full" />}>
             <OwnerSidebar />
           </Suspense>
         </aside>
@@ -28,14 +28,14 @@ export default function OwnerLayout({
         {mobileMenuOpen && (
           <div className="fixed inset-0 z-50 flex md:hidden">
             <div
-              className="fixed inset-0 bg-black/70 backdrop-blur-sm"
+              className="fixed inset-0 bg-indigo-950/50 backdrop-blur-sm"
               onClick={() => setMobileMenuOpen(false)}
             />
-            <div className="relative flex-1 flex flex-col max-w-xs w-full bg-slate-900 z-10 shadow-2xl">
+            <div className="relative flex-1 flex flex-col max-w-xs w-full bg-gradient-to-b from-sky-700 via-indigo-600 to-violet-700 z-10 shadow-2xl">
               <div className="absolute top-3 right-3">
                 <button
                   onClick={() => setMobileMenuOpen(false)}
-                  className="p-1.5 rounded-full text-slate-400 hover:text-white bg-slate-800"
+                  className="p-1.5 rounded-full text-violet-700 bg-white"
                   aria-label="Close menu"
                 >
                   <X className="w-5 h-5" />
@@ -49,7 +49,7 @@ export default function OwnerLayout({
         )}
 
         {/* Main Content Area */}
-        <div className="flex-1 flex flex-col min-w-0 overflow-y-auto bg-slate-900/40">
+        <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
           <OwnerHeader onOpenMobileMenu={() => setMobileMenuOpen(true)} />
           <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
             {children}

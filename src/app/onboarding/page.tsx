@@ -103,12 +103,12 @@ export default function OnboardingPage() {
       smokingPreference,
       socialHabit,
     });
-    login('tenant@demo.com', '123');
+    login('tenant@roomsync.com', '123');
     router.push('/tenant/dashboard');
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 py-10 px-4 sm:px-6 flex flex-col justify-center">
+    <div className="min-h-screen bg-violet-50 py-10 px-4 sm:px-6 flex flex-col justify-center">
       <div className="max-w-3xl w-full mx-auto space-y-8">
         {/* Onboarding Header */}
         <div className="text-center space-y-2">
@@ -119,13 +119,13 @@ export default function OnboardingPage() {
           <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
             Find Your Right Room & Roommate
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 max-w-lg mx-auto">
-            Step {step} of 5 — Help our matching algorithm calibrate recommendations for your budget, distance, and daily routine.
+          <p className="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto">
+            Step {step} of 5 — Help our AI matching system calibrate recommendations for your budget, distance, and daily routine.
           </p>
         </div>
 
         {/* Multi-step Progress Bar */}
-        <div className="bg-white p-3 rounded-2xl border border-slate-200/90 shadow-sm flex items-center justify-between gap-2">
+        <div className="bg-white p-3 rounded-2xl border border-violet-200 shadow-sm flex items-center justify-between gap-2">
           {[
             { num: 1, label: 'Identity' },
             { num: 2, label: 'Budget & Area' },
@@ -137,10 +137,10 @@ export default function OnboardingPage() {
               key={st.num}
               className={`flex-1 flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
                 step === st.num
-                  ? 'bg-indigo-600 text-white shadow-sm'
+                  ? 'bg-gradient-to-r from-sky-600 to-violet-600 text-white shadow-sm'
                   : step > st.num
                   ? 'bg-emerald-50 text-emerald-800'
-                  : 'text-slate-400'
+                  : 'text-slate-500'
               }`}
             >
               <div
@@ -149,7 +149,7 @@ export default function OnboardingPage() {
                     ? 'bg-white text-indigo-600'
                     : step > st.num
                     ? 'bg-emerald-600 text-white'
-                    : 'bg-slate-200 text-slate-600'
+                    : 'bg-violet-200 text-slate-600'
                 }`}
               >
                 {step > st.num ? '✓' : st.num}
@@ -160,15 +160,15 @@ export default function OnboardingPage() {
         </div>
 
         {/* Step Container Card */}
-        <div className="bg-white rounded-3xl p-6 sm:p-9 border border-slate-200 shadow-xl transition-all">
+        <div className="bg-white rounded-3xl p-6 sm:p-9 border border-violet-200 shadow-xl transition-all">
           {/* STEP 1: Basic Information */}
           {step === 1 && (
             <div className="space-y-6 animate-in fade-in duration-200">
-              <div className="border-b border-slate-100 pb-4">
+              <div className="border-b border-violet-100 pb-4">
                 <h3 className="text-xl font-extrabold text-slate-900">
                   Step 1: Basic Information & Campus Identity
                 </h3>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-600">
                   Personal details to establish your student accommodation profile
                 </p>
               </div>
@@ -183,7 +183,7 @@ export default function OnboardingPage() {
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-violet-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
                     placeholder="e.g. Demo Tenant"
                   />
                 </div>
@@ -198,7 +198,7 @@ export default function OnboardingPage() {
                     max={35}
                     value={age}
                     onChange={(e) => setAge(Number(e.target.value))}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-violet-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
                   />
                 </div>
 
@@ -209,7 +209,7 @@ export default function OnboardingPage() {
                   <select
                     value={gender}
                     onChange={(e) => setGender(e.target.value as any)}
-                    className="w-full p-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm bg-slate-50"
+                    className="w-full p-2.5 rounded-xl border border-violet-200 text-xs sm:text-sm bg-violet-50"
                   >
                     <option value="male">Male (Boys PG Match)</option>
                     <option value="female">Female (Girls PG Match)</option>
@@ -224,7 +224,7 @@ export default function OnboardingPage() {
                   <select
                     value={occupation}
                     onChange={(e) => setOccupation(e.target.value as any)}
-                    className="w-full p-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm bg-slate-50"
+                    className="w-full p-2.5 rounded-xl border border-violet-200 text-xs sm:text-sm bg-violet-50"
                   >
                     <option value="student">University Student</option>
                     <option value="intern">Intern / Trainee</option>
@@ -241,7 +241,7 @@ export default function OnboardingPage() {
                     required
                     value={collegeOrWorkplace}
                     onChange={(e) => setCollegeOrWorkplace(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-violet-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
                     placeholder="e.g. Panjab University (PU)"
                   />
                 </div>
@@ -255,7 +255,7 @@ export default function OnboardingPage() {
                     required
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-violet-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
                     placeholder="e.g. Chandigarh"
                   />
                 </div>
@@ -266,11 +266,11 @@ export default function OnboardingPage() {
           {/* STEP 2: Budget & Location */}
           {step === 2 && (
             <div className="space-y-6 animate-in fade-in duration-200">
-              <div className="border-b border-slate-100 pb-4">
+              <div className="border-b border-violet-100 pb-4">
                 <h3 className="text-xl font-extrabold text-slate-900">
                   Step 2: Budget & Geographic Proximity
                 </h3>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-600">
                   Weights heavily into room recommendations (55% combined impact)
                 </p>
               </div>
@@ -326,7 +326,7 @@ export default function OnboardingPage() {
                     type="text"
                     value={preferredLocation}
                     onChange={(e) => setPreferredLocation(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-violet-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
                     placeholder="e.g. Sector 15, Chandigarh"
                   />
                 </div>
@@ -359,7 +359,7 @@ export default function OnboardingPage() {
                     type="date"
                     value={preferredMoveInDate}
                     onChange={(e) => setPreferredMoveInDate(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-violet-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
                   />
                 </div>
 
@@ -370,7 +370,7 @@ export default function OnboardingPage() {
                   <select
                     value={stayDurationMonths}
                     onChange={(e) => setStayDurationMonths(Number(e.target.value))}
-                    className="w-full p-2.5 rounded-xl border border-slate-200 text-sm bg-slate-50"
+                    className="w-full p-2.5 rounded-xl border border-violet-200 text-sm bg-violet-50"
                   >
                     <option value={6}>6 Months (Semester)</option>
                     <option value={10}>10–12 Months (Full Academic Year)</option>
@@ -384,11 +384,11 @@ export default function OnboardingPage() {
           {/* STEP 3: Accommodation Preferences */}
           {step === 3 && (
             <div className="space-y-6 animate-in fade-in duration-200">
-              <div className="border-b border-slate-100 pb-4">
+              <div className="border-b border-violet-100 pb-4">
                 <h3 className="text-xl font-extrabold text-slate-900">
                   Step 3: Sharing Arrangements & Facilities
                 </h3>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-600">
                   Select your room type tolerance and must-have amenities
                 </p>
               </div>
@@ -411,8 +411,8 @@ export default function OnboardingPage() {
                       onClick={() => setSharingPreference(t.val as SharingType)}
                       className={`py-2 px-3 rounded-xl border text-center font-bold transition-all ${
                         sharingPreference === t.val
-                          ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
-                          : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                          ? 'bg-gradient-to-r from-sky-600 to-violet-600 text-white border-indigo-600 shadow-sm'
+                          : 'bg-violet-50 border-violet-200 text-slate-700 hover:bg-violet-100'
                       }`}
                     >
                       {t.label}
@@ -436,7 +436,7 @@ export default function OnboardingPage() {
                         className={`flex items-center justify-between p-3 rounded-xl border text-xs font-medium transition-all ${
                           checked
                             ? 'border-indigo-300 bg-indigo-50 text-indigo-950 font-bold'
-                            : 'border-slate-100 bg-slate-50 text-slate-600 hover:bg-slate-100'
+                            : 'border-violet-100 bg-violet-50 text-slate-600 hover:bg-violet-100'
                         }`}
                       >
                         <span>{amenity}</span>
@@ -452,12 +452,12 @@ export default function OnboardingPage() {
           {/* STEP 4: Lifestyle Preferences */}
           {step === 4 && (
             <div className="space-y-6 animate-in fade-in duration-200">
-              <div className="border-b border-slate-100 pb-4">
+              <div className="border-b border-violet-100 pb-4">
                 <h3 className="text-xl font-extrabold text-slate-900">
                   Step 4: Lifestyle & Roommate Harmony Factors
                 </h3>
-                <p className="text-xs text-slate-500">
-                  Powers the 7-Factor Roommate Compatibility algorithm
+                <p className="text-xs text-slate-600">
+                  Powers the 7-Factor Roommate AI Matching
                 </p>
               </div>
 
@@ -469,7 +469,7 @@ export default function OnboardingPage() {
                   <select
                     value={foodPreference}
                     onChange={(e) => setFoodPreference(e.target.value as any)}
-                    className="w-full p-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm bg-slate-50"
+                    className="w-full p-2.5 rounded-xl border border-violet-200 text-xs sm:text-sm bg-violet-50"
                   >
                     <option value="vegetarian">Pure Vegetarian</option>
                     <option value="non-vegetarian">Non-Vegetarian</option>
@@ -485,7 +485,7 @@ export default function OnboardingPage() {
                   <select
                     value={sleepSchedule}
                     onChange={(e) => setSleepSchedule(e.target.value as any)}
-                    className="w-full p-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm bg-slate-50"
+                    className="w-full p-2.5 rounded-xl border border-violet-200 text-xs sm:text-sm bg-violet-50"
                   >
                     <option value="early-sleeper">Early Sleeper (~10:30 PM)</option>
                     <option value="night-owl">Night Owl (Past 1:00 AM)</option>
@@ -500,7 +500,7 @@ export default function OnboardingPage() {
                   <select
                     value={cleanliness}
                     onChange={(e) => setCleanliness(e.target.value as any)}
-                    className="w-full p-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm bg-slate-50"
+                    className="w-full p-2.5 rounded-xl border border-violet-200 text-xs sm:text-sm bg-violet-50"
                   >
                     <option value="very-particular">Very Particular (Daily Clean Desk/Room)</option>
                     <option value="moderately-particular">Moderately Particular</option>
@@ -515,7 +515,7 @@ export default function OnboardingPage() {
                   <select
                     value={noiseTolerance}
                     onChange={(e) => setNoiseTolerance(e.target.value as any)}
-                    className="w-full p-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm bg-slate-50"
+                    className="w-full p-2.5 rounded-xl border border-violet-200 text-xs sm:text-sm bg-violet-50"
                   >
                     <option value="quiet">Quiet Environment</option>
                     <option value="moderate">Moderate Noise Acceptable</option>
@@ -530,7 +530,7 @@ export default function OnboardingPage() {
                   <select
                     value={smokingPreference}
                     onChange={(e) => setSmokingPreference(e.target.value as any)}
-                    className="w-full p-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm bg-slate-50"
+                    className="w-full p-2.5 rounded-xl border border-violet-200 text-xs sm:text-sm bg-violet-50"
                   >
                     <option value="non-smoking">Non-Smoking Environment</option>
                     <option value="no-preference">No Preference</option>
@@ -544,7 +544,7 @@ export default function OnboardingPage() {
                   <select
                     value={socialHabit}
                     onChange={(e) => setSocialHabit(e.target.value as any)}
-                    className="w-full p-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm bg-slate-50"
+                    className="w-full p-2.5 rounded-xl border border-violet-200 text-xs sm:text-sm bg-violet-50"
                   >
                     <option value="introverted">Introverted (Values quiet private time)</option>
                     <option value="balanced">Balanced (Friendly and respectful)</option>
@@ -558,50 +558,50 @@ export default function OnboardingPage() {
           {/* STEP 5: Final Review */}
           {step === 5 && (
             <div className="space-y-6 animate-in fade-in duration-200">
-              <div className="border-b border-slate-100 pb-4">
+              <div className="border-b border-violet-100 pb-4">
                 <h3 className="text-xl font-extrabold text-slate-900">
                   Step 5: Review Accommodation Profile
                 </h3>
-                <p className="text-xs text-slate-500">
-                  Verify your inputs before our algorithm computes your personalized recommendations
+                <p className="text-xs text-slate-600">
+                  Verify your inputs before our AI matching system computes your personalized recommendations
                 </p>
               </div>
 
-              <div className="bg-slate-50 p-5 rounded-2xl border border-slate-100 space-y-4 text-xs">
+              <div className="bg-violet-50 p-5 rounded-2xl border border-violet-100 space-y-4 text-xs">
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                   <div>
-                    <span className="text-slate-400 text-[10px] uppercase font-bold block">Name</span>
+                    <span className="text-slate-500 text-[10px] uppercase font-bold block">Name</span>
                     <strong className="text-slate-900 font-bold text-sm">{name} ({age}y)</strong>
                   </div>
                   <div>
-                    <span className="text-slate-400 text-[10px] uppercase font-bold block">College/Workplace</span>
+                    <span className="text-slate-500 text-[10px] uppercase font-bold block">College/Workplace</span>
                     <strong className="text-slate-900 font-bold">{collegeOrWorkplace}</strong>
                   </div>
                   <div>
-                    <span className="text-slate-400 text-[10px] uppercase font-bold block">Monthly Budget</span>
+                    <span className="text-slate-500 text-[10px] uppercase font-bold block">Monthly Budget</span>
                     <strong className="text-indigo-700 font-bold">{formatINR(budgetMin)} - {formatINR(budgetMax)}</strong>
                   </div>
                   <div>
-                    <span className="text-slate-400 text-[10px] uppercase font-bold block">Preferred Area</span>
+                    <span className="text-slate-500 text-[10px] uppercase font-bold block">Preferred Area</span>
                     <strong className="text-slate-900 font-bold">{preferredLocation} (≤{maxDistanceKm}km)</strong>
                   </div>
                   <div>
-                    <span className="text-slate-400 text-[10px] uppercase font-bold block">Sharing Arrangement</span>
+                    <span className="text-slate-500 text-[10px] uppercase font-bold block">Sharing Arrangement</span>
                     <strong className="text-slate-900 font-bold capitalize">{sharingPreference} sharing</strong>
                   </div>
                   <div>
-                    <span className="text-slate-400 text-[10px] uppercase font-bold block">Dietary & Routine</span>
+                    <span className="text-slate-500 text-[10px] uppercase font-bold block">Dietary & Routine</span>
                     <strong className="text-slate-900 font-bold capitalize">{foodPreference} • {sleepSchedule.replace('-', ' ')}</strong>
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-slate-200">
-                  <span className="text-slate-400 text-[10px] uppercase font-bold block mb-1">
+                <div className="pt-2 border-t border-violet-200">
+                  <span className="text-slate-500 text-[10px] uppercase font-bold block mb-1">
                     Essential Facilities ({essentialAmenities.length})
                   </span>
                   <div className="flex flex-wrap gap-1.5">
                     {essentialAmenities.map((a) => (
-                      <span key={a} className="bg-white px-2 py-0.5 rounded-md border border-slate-200 text-slate-700 text-[11px]">
+                      <span key={a} className="bg-white px-2 py-0.5 rounded-md border border-violet-200 text-slate-700 text-[11px]">
                         {a}
                       </span>
                     ))}
@@ -612,12 +612,12 @@ export default function OnboardingPage() {
           )}
 
           {/* Wizard Action Buttons */}
-          <div className="flex items-center justify-between pt-6 border-t border-slate-100 mt-6">
+          <div className="flex items-center justify-between pt-6 border-t border-violet-100 mt-6">
             {step > 1 ? (
               <button
                 type="button"
                 onClick={() => setStep(step - 1)}
-                className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition-colors"
+                className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-violet-200 text-xs font-semibold text-slate-600 hover:bg-violet-50 transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Previous Step</span>
@@ -628,7 +628,7 @@ export default function OnboardingPage() {
               <button
                 type="button"
                 onClick={() => setStep(step + 1)}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-md shadow-indigo-500/20 active:scale-95 transition-all"
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-600 to-violet-600 hover:from-sky-700 to-violet-700 text-white text-xs font-bold shadow-md shadow-indigo-500/20 active:scale-95 transition-all"
               >
                 <span>Continue</span>
                 <ArrowRight className="w-4 h-4" />
@@ -637,7 +637,7 @@ export default function OnboardingPage() {
               <button
                 type="button"
                 onClick={handleFinish}
-                className="flex items-center gap-2 px-6 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-black shadow-lg shadow-teal-500/25 active:scale-95 transition-all"
+                className="flex items-center gap-2 px-6 py-3 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-black shadow-lg shadow-teal-500/25 active:scale-95 transition-all"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>Generate My Matches</span>

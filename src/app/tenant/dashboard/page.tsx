@@ -52,31 +52,31 @@ export default function TenantDashboard() {
   return (
     <div className="space-y-8 pb-12">
       {/* Welcome Banner */}
-      <div className="bg-gradient-to-r from-navy-900 via-indigo-900 to-indigo-800 rounded-3xl p-6 sm:p-8 text-white relative overflow-hidden shadow-xl">
-        <div className="absolute -right-10 -bottom-10 w-72 h-72 bg-teal-500/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="bg-gradient-to-r from-violet-700 via-indigo-600 to-indigo-800 rounded-3xl p-6 sm:p-8 text-white relative overflow-hidden shadow-xl">
+        <div className="absolute -right-10 -bottom-10 w-72 h-72 bg-white/20 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 max-w-2xl">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/30 border border-indigo-400/30 text-indigo-200 text-xs font-semibold mb-3">
-            <Sparkles className="w-3.5 h-3.5 text-teal-300" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/30 border border-indigo-400/30 text-white/90 text-xs font-semibold mb-3">
+            <Sparkles className="w-3.5 h-3.5 text-sky-100" />
             <span>Intelligent Decision Support Active</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
             Good Morning, {tenantProfile.name.split(' ')[0]}!
           </h2>
-          <p className="text-sm sm:text-base text-indigo-100/90 mt-1.5 font-normal leading-relaxed">
+          <p className="text-sm sm:text-base text-white/90 mt-1.5 font-normal leading-relaxed">
             Here are your personalized PG accommodation and compatible roommate recommendations calibrated against your budget (₹{tenantProfile.budgetMin.toLocaleString('en-IN')}–₹{tenantProfile.budgetMax.toLocaleString('en-IN')}) and {tenantProfile.collegeOrWorkplace} proximity.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 mt-5">
             <Link
               href="/tenant/rooms"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-900 text-xs font-bold transition-all shadow-md active:scale-95"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition-all shadow-md active:scale-95"
             >
               <Compass className="w-4 h-4" />
               <span>Explore All {properties.length} Rooms</span>
             </Link>
             <Link
               href="/tenant/preferences"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold backdrop-blur border border-white/20 transition-all"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/20 hover:bg-white/20 text-white text-xs font-semibold backdrop-blur border border-white/30 transition-all"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
               <span>Adjust Lifestyle Preferences</span>
@@ -89,9 +89,9 @@ export default function TenantDashboard() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         <Link
           href="/tenant/rooms"
-          className="bg-white p-5 rounded-2xl border border-slate-200/90 hover:border-indigo-300 hover:shadow-md transition-all group"
+          className="bg-white p-5 rounded-2xl border border-violet-200 hover:border-indigo-300 hover:shadow-md transition-all group"
         >
-          <div className="flex items-center justify-between text-slate-500 mb-3">
+          <div className="flex items-center justify-between text-slate-600 mb-3">
             <span className="text-xs font-bold uppercase tracking-wider">Compatible Rooms</span>
             <div className="p-2.5 rounded-xl bg-indigo-50 text-indigo-600 group-hover:scale-110 transition-transform">
               <Bed className="w-4 h-4" />
@@ -100,34 +100,34 @@ export default function TenantDashboard() {
           <div className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
             {highMatchRoomsCount}
           </div>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-slate-600 mt-1">
             Properties scoring ≥70% match
           </p>
         </Link>
 
         <Link
           href="/tenant/roommates"
-          className="bg-white p-5 rounded-2xl border border-slate-200/90 hover:border-teal-300 hover:shadow-md transition-all group"
+          className="bg-white p-5 rounded-2xl border border-violet-200 hover:border-sky-300 hover:shadow-md transition-all group"
         >
-          <div className="flex items-center justify-between text-slate-500 mb-3">
+          <div className="flex items-center justify-between text-slate-600 mb-3">
             <span className="text-xs font-bold uppercase tracking-wider">Compatible Roommates</span>
-            <div className="p-2.5 rounded-xl bg-teal-50 text-teal-600 group-hover:scale-110 transition-transform">
+            <div className="p-2.5 rounded-xl bg-sky-50 text-sky-700 group-hover:scale-110 transition-transform">
               <Users className="w-4 h-4" />
             </div>
           </div>
           <div className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
             {highMatchRoommatesCount}
           </div>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-slate-600 mt-1">
             Sharing profiles with high lifestyle sync
           </p>
         </Link>
 
         <Link
           href="/tenant/rooms?filter=saved"
-          className="bg-white p-5 rounded-2xl border border-slate-200/90 hover:border-rose-300 hover:shadow-md transition-all group"
+          className="bg-white p-5 rounded-2xl border border-violet-200 hover:border-rose-300 hover:shadow-md transition-all group"
         >
-          <div className="flex items-center justify-between text-slate-500 mb-3">
+          <div className="flex items-center justify-between text-slate-600 mb-3">
             <span className="text-xs font-bold uppercase tracking-wider">Saved Rooms</span>
             <div className="p-2.5 rounded-xl bg-rose-50 text-rose-600 group-hover:scale-110 transition-transform">
               <Heart className="w-4 h-4" />
@@ -136,38 +136,38 @@ export default function TenantDashboard() {
           <div className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
             {savedPropertyIds.length}
           </div>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-slate-600 mt-1">
             Shortlisted for quick review
           </p>
         </Link>
 
         <Link
           href="/tenant/requests"
-          className="bg-white p-5 rounded-2xl border border-slate-200/90 hover:border-emerald-300 hover:shadow-md transition-all group"
+          className="bg-white p-5 rounded-2xl border border-violet-200 hover:border-emerald-300 hover:shadow-md transition-all group"
         >
-          <div className="flex items-center justify-between text-slate-500 mb-3">
+          <div className="flex items-center justify-between text-slate-600 mb-3">
             <span className="text-xs font-bold uppercase tracking-wider">Active Enquiries</span>
-            <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-600 group-hover:scale-110 transition-transform">
+            <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-700 group-hover:scale-110 transition-transform">
               <Send className="w-4 h-4" />
             </div>
           </div>
           <div className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
             {activeEnquiries.length}
           </div>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-slate-600 mt-1">
             Pending response / visit booked
           </p>
         </Link>
       </div>
 
       {/* Accommodation Journey Timeline Card */}
-      <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-sm">
+      <div className="bg-white rounded-2xl p-5 sm:p-6 border border-violet-200 shadow-sm">
         <div className="flex items-center justify-between mb-4">
           <div>
             <h3 className="font-extrabold text-base text-slate-900">
               Your Accommodation Journey
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-600">
               Track progression from preference discovery to room confirmation
             </p>
           </div>
@@ -177,28 +177,28 @@ export default function TenantDashboard() {
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-1">
-          <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+          <div className="flex items-center gap-3 p-3 rounded-xl bg-violet-50 border border-violet-100">
             <div className="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs flex-shrink-0">
               <CheckCircle2 className="w-4 h-4" />
             </div>
             <div>
               <div className="text-xs font-bold text-slate-900">Profile Calibrated</div>
-              <div className="text-[11px] text-slate-500">100% complete</div>
+              <div className="text-[11px] text-slate-600">100% complete</div>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+          <div className="flex items-center gap-3 p-3 rounded-xl bg-violet-50 border border-violet-100">
             <div className="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs flex-shrink-0">
               <CheckCircle2 className="w-4 h-4" />
             </div>
             <div>
               <div className="text-xs font-bold text-slate-900">Shortlisted</div>
-              <div className="text-[11px] text-slate-500">{savedPropertyIds.length} properties saved</div>
+              <div className="text-[11px] text-slate-600">{savedPropertyIds.length} properties saved</div>
             </div>
           </div>
 
           <div className="flex items-center gap-3 p-3 rounded-xl bg-indigo-50/70 border border-indigo-200">
-            <div className="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-xs flex-shrink-0">
+            <div className="w-8 h-8 rounded-full bg-gradient-to-r from-sky-600 to-violet-600 text-white flex items-center justify-center font-bold text-xs flex-shrink-0">
               3
             </div>
             <div>
@@ -207,13 +207,13 @@ export default function TenantDashboard() {
             </div>
           </div>
 
-          <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100 opacity-60">
-            <div className="w-8 h-8 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-xs flex-shrink-0">
+          <div className="flex items-center gap-3 p-3 rounded-xl bg-violet-50 border border-violet-100 opacity-60">
+            <div className="w-8 h-8 rounded-full bg-violet-200 text-slate-600 flex items-center justify-center font-bold text-xs flex-shrink-0">
               4
             </div>
             <div>
               <div className="text-xs font-bold text-slate-700">Bed Allocation</div>
-              <div className="text-[11px] text-slate-400">Final confirmation</div>
+              <div className="text-[11px] text-slate-500">Final confirmation</div>
             </div>
           </div>
         </div>
@@ -230,7 +230,7 @@ export default function TenantDashboard() {
             <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
               Your Best Room Matches
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-600">
               Ranked by weighted compatibility (Budget, Distance from {tenantProfile.collegeOrWorkplace}, Sharing arrangement, Amenities, Lifestyle)
             </p>
           </div>
@@ -258,14 +258,14 @@ export default function TenantDashboard() {
       <div>
         <div className="flex items-end justify-between mb-5">
           <div>
-            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-teal-600 mb-1">
+            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sky-700 mb-1">
               <Users className="w-3.5 h-3.5" />
               <span>Roommate Harmony Engine</span>
             </div>
             <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
               Suggested Roommates
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-600">
               Students and peers matching your sleep schedule ({tenantProfile.sleepSchedule}), quiet study environment, and dietary preferences
             </p>
           </div>

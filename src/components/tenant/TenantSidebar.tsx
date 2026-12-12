@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useApp } from '@/context/AppContext';
 import {
@@ -102,7 +103,7 @@ export default function TenantSidebar({ onCloseMobile }: TenantSidebarProps) {
   const shown = (inResident ? residentLinks : links) as typeof links;
 
   return (
-    <div className="w-64 bg-white border-r border-slate-200/90 h-full flex flex-col justify-between py-5 px-4 select-none">
+    <div className="w-64 bg-gradient-to-b from-sky-700 via-indigo-600 to-violet-700 text-white shadow-xl shadow-violet-300/40 h-full flex flex-col justify-between py-5 px-4 select-none">
       <div>
         {/* Logo */}
         <div className="px-2 mb-6">
@@ -111,14 +112,12 @@ export default function TenantSidebar({ onCloseMobile }: TenantSidebarProps) {
             onClick={onCloseMobile}
             className="flex items-center gap-2.5 group"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-navy-900 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-indigo-600/20">
-              <Home className="w-5 h-5 text-white" />
-            </div>
+            <div className="w-10 h-10 rounded-xl overflow-hidden bg-white shadow-md"><Image src="/roomsync-logo.webp" alt="RoomSync" width={80} height={80} className="w-full h-full object-contain" /></div>
             <div>
-              <span className="font-extrabold text-lg text-slate-900 tracking-tight">
-                Room<span className="text-indigo-600">Sync</span>
+              <span className="font-extrabold text-lg text-white tracking-tight">
+                Room<span className="text-sky-200">Sync</span>
               </span>
-              <span className="block text-[10px] text-slate-400 font-semibold uppercase tracking-wider">
+              <span className="block text-[10px] text-white/85 font-semibold uppercase tracking-wider">
                 Tenant Portal
               </span>
             </div>
@@ -127,7 +126,7 @@ export default function TenantSidebar({ onCloseMobile }: TenantSidebarProps) {
 
         {/* Navigation Section */}
         <div className="space-y-1">
-          <div className="px-2 pb-2 text-[11px] font-bold tracking-wider text-slate-400 uppercase">
+          <div className="px-2 pb-2 text-[11px] font-bold tracking-wider text-white/85 uppercase">
             Main Navigation
           </div>
           {shown.map((item) => {
@@ -140,14 +139,14 @@ export default function TenantSidebar({ onCloseMobile }: TenantSidebarProps) {
                 onClick={onCloseMobile}
                 className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all ${
                   isActive
-                    ? 'bg-indigo-50 text-indigo-700 shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                    ? 'bg-white text-violet-700 shadow-md'
+                    : 'text-white hover:bg-white/20'
                 }`}
               >
                 <div className="flex items-center gap-2.5">
                   <Icon
                     className={`w-4 h-4 ${
-                      isActive ? 'text-indigo-600' : 'text-slate-400'
+                      isActive ? 'text-violet-600' : 'text-white'
                     }`}
                   />
                   <span>{item.label}</span>
@@ -155,7 +154,7 @@ export default function TenantSidebar({ onCloseMobile }: TenantSidebarProps) {
                 {item.badge && (
                   <span
                     className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${
-                      item.badgeColor || 'bg-slate-100 text-slate-600'
+                      'bg-white text-violet-700'
                     }`}
                   >
                     {item.badge}
@@ -168,18 +167,18 @@ export default function TenantSidebar({ onCloseMobile }: TenantSidebarProps) {
       </div>
 
       {/* Academic Prototype Footnote in Sidebar */}
-      <div className="mt-6 pt-4 border-t border-slate-100 px-2 space-y-3">
+      <div className="mt-6 pt-4 border-t border-white/30 px-2 space-y-3">
         <Link
           href={inResident ? '/tenant/rooms' : '/onboarding'}
           onClick={onCloseMobile}
-          className="flex items-center justify-between p-2.5 rounded-xl bg-gradient-to-r from-indigo-50 to-teal-50 border border-indigo-100 text-indigo-900 text-xs font-bold hover:shadow-sm transition-all"
+          className="flex items-center justify-between p-2.5 rounded-xl bg-white border border-white text-violet-700 text-xs font-bold hover:shadow-md transition-all"
         >
           <span>{inResident ? 'Explore new PGs' : 'Retake Match Quiz'}</span>
-          <ChevronRight className="w-4 h-4 text-indigo-500" />
+          <ChevronRight className="w-4 h-4 text-violet-600" />
         </Link>
 
-        <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-100 text-[11px] text-slate-500 flex items-start gap-2">
-          <Shield className="w-3.5 h-3.5 text-indigo-600 flex-shrink-0 mt-0.5" />
+        <div className="bg-white/15 p-2.5 rounded-xl border border-white/30 text-[11px] text-white flex items-start gap-2">
+          <Shield className="w-3.5 h-3.5 text-white flex-shrink-0 mt-0.5" />
           <span>Switch modes from the dropdown in the top bar: PG Search or Resident.</span>
         </div>
       </div>
