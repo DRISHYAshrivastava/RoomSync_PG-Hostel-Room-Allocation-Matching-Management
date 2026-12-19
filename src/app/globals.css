@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --background: #e0f2fe;
+  --foreground: #1e1b4b;
+  --brand-purple: #7c3aed;
+  --brand-sky: #0284c7;
+  --surface: #ffffff;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e0f2fe 0%, #ede9fe 50%, #f5f3ff 100%) fixed;
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 15px;
+  line-height: 1.55;
+  letter-spacing: -0.003em;
+  font-feature-settings: 'cv11', 'ss01';
+  text-rendering: optimizeLegibility;
+  transition: background-color .25s ease, color .25s ease;
+}
+* { scrollbar-width: thin; scrollbar-color: #a78bfa transparent; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #a78bfa; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #7c3aed; }
+
+a, button, input, select, textarea { transition: color .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid rgb(139 92 246 / .35);
+  outline-offset: 2px;
+}
+.btn-mini { display:inline-flex; align-items:center; gap:4px; color:#fff; font-size:11px; font-weight:700; padding:7px 11px; border-radius:10px; box-shadow: 0 4px 12px rgb(15 23 42 / .12); }
+.btn-mini:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.theme-toggle { flex: 0 0 auto; }
+.theme-toggle:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgb(109 40 217 / .12); }
+
+@keyframes float-soft { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-5px) } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: translateY(0) } }
+.animate-in { animation: fade-up .35s ease both; }
+main > div { animation: fade-up .28s ease both; }
+.card-hover, [class*="hover:shadow"]:hover { transform: translateY(-2px); }
+
+/* One light sky-blue / purple theme shared by every portal. */
+select, input, textarea { color: #0f172a; }
+input::placeholder, textarea::placeholder { color: #94a3b8; }
+select option { color: #0f172a; background: #fff; }
+.bg-white { box-shadow: 0 1px 2px rgb(109 40 217 / .04); }
+main .bg-white.rounded-2xl, main .bg-white.rounded-3xl, main .bg-white.rounded-xl { box-shadow: 0 6px 22px rgb(99 102 241 / .10); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+.animate-float-soft { animation: float-soft 4.5s ease-in-out infinite; }
+@keyframes slide-in-soft { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Homepage previews */
+.rs-wait .rs-item { opacity: 0; }
+.rs-on .rs-item { animation: fade-up .5s ease both; }
+.rs-on .rs-line { animation: rs-grow .8s .7s ease both; }
+@keyframes rs-grow { from { transform: scaleX(0) } }
+.rs-float { min-width: 0; animation: float-soft 6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rs-wait .rs-item { opacity: 1; }
+  .rs-on .rs-item, .rs-on .rs-line, .rs-float { animation: none; }
+}
+
+/* Homepage motion helpers */
+.occ-bar { transform-origin: left; animation: occ-grow .9s ease both; }
+@keyframes occ-grow { from { transform: scaleX(0); } }
+@keyframes flow-dash { to { stroke-dashoffset: -24; } }
+.flow-line { stroke-dasharray: 6 6; animation: flow-dash 1.4s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .occ-bar, .flow-line { animation: none; } }
+
+/* ---- Typography & layout rhythm (colours unchanged) ---- */
+h1, h2, h3, h4 { letter-spacing: -0.02em; line-height: 1.2; text-wrap: balance; }
+h1 { font-weight: 800; }
+p, li { text-wrap: pretty; }
+main { line-height: 1.55; }
+table { font-variant-numeric: tabular-nums; }
+th { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #475569; }
+td, th { padding-block: .6rem; }
+input, select, textarea { font-size: 14px; }
+@media (max-width: 640px) {
+  body { font-size: 14px; }
+  input, select, textarea { font-size: 16px; } /* avoids iOS zoom on focus */
+  main { padding-inline: 1rem; }
+}
+.text-\[10px\] { font-size: 11px; } /* smallest labels stay readable */
+.page-head { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:.75rem; margin-bottom:1rem; }
+.page-head h1 { font-size: 1.5rem; }
+.page-head p { font-size: .8125rem; color:#475569; max-width: 60ch; }
+
+/* Landing: journeys + platform map */
+.rs-step { animation: fade-up .45s ease both; }
+.flow-pulse { animation: flow-pulse 3.2s ease-in-out infinite; }
+@keyframes flow-pulse { 0%,100% { box-shadow: 0 0 0 0 rgb(255 255 255 / .45); } 50% { box-shadow: 0 0 0 14px rgb(255 255 255 / 0); } }
+@media (prefers-reduced-motion: reduce) { .rs-step, .flow-pulse { animation: none; } }
+
+/* ---------- Running-cat loader (components/common/CatLoader.tsx) ---------- */
+@keyframes cat-run { from { transform: translateX(-4.5rem); } to { transform: translateX(17rem); } }
+@keyframes cat-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes cat-leg-swing { 0%, 100% { transform: rotate(38deg); } 50% { transform: rotate(-38deg); } }
+@keyframes cat-tail-wave { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(14deg); } }
+.cat-runner { animation: cat-run 2.4s linear infinite; }
+.cat-bounce { animation: cat-bounce .32s ease-in-out infinite; }
+.cat-leg { transform-box: fill-box; transform-origin: 50% 0%; animation: cat-leg-swing .32s ease-in-out infinite; }
+.cat-leg-b { animation-delay: -.16s; }
+.cat-tail { transform-box: fill-box; transform-origin: 100% 100%; animation: cat-tail-wave .32s ease-in-out infinite; }
+/* The loader must keep moving even with reduced motion, otherwise it looks frozen; make it gentle instead. */
+@media (prefers-reduced-motion: reduce) {
+  .cat-runner { animation: cat-run 4s linear infinite !important; animation-duration: 4s !important; animation-iteration-count: infinite !important; }
+  .cat-bounce, .cat-leg, .cat-tail { animation-duration: .6s !important; animation-iteration-count: infinite !important; }
+}
